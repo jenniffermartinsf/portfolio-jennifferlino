@@ -109,6 +109,7 @@ export const ParticleBackground = () => {
       ref={canvasRef}
       className="fixed inset-0 w-full h-full pointer-events-none z-0"
       style={{ opacity: 0.18 }}
+      data-testid="particle-canvas"
     />
   )
 } 
