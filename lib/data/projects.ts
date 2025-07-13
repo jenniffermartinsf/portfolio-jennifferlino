@@ -14,6 +14,7 @@ export interface Project {
   color: string
   tech: string[]
   url: string
+  iconBg: string // cor de fundo do ícone
 }
 
 export const projects: Project[] = [
@@ -24,6 +25,7 @@ export const projects: Project[] = [
     color: "bg-blue-500",
     tech: ["React", "TypeScript", "Next.js"],
     url: "https://github.com/eujennifferlino/travel-planner",
+    iconBg: "bg-violet-600",
   },
   {
     title: "Formosus Barber",
@@ -32,6 +34,7 @@ export const projects: Project[] = [
     color: "bg-amber-500",
     tech: ["React Native", "TypeScript", "Expo"],
     url: "https://github.com/eujennifferlino/formosus-barber",
+    iconBg: "bg-blue-600",
   },
   {
     title: "CookApp",
@@ -40,6 +43,7 @@ export const projects: Project[] = [
     color: "bg-orange-500",
     tech: ["React Native", "JavaScript", "API"],
     url: "https://github.com/eujennifferlino/CookApp",
+    iconBg: "bg-yellow-400",
   },
   {
     title: "Expert Delivery",
@@ -48,6 +52,7 @@ export const projects: Project[] = [
     color: "bg-green-500",
     tech: ["React Native", "TypeScript", "Zustand"],
     url: "https://github.com/eujennifferlino/nlw-expert-delivery",
+    iconBg: "bg-red-500",
   },
   {
     title: "MoneyMaster",
@@ -56,6 +61,7 @@ export const projects: Project[] = [
     color: "bg-emerald-500",
     tech: ["React", "TypeScript", "Chart.js"],
     url: "https://github.com/eujennifferlino/moneymaster",
+    iconBg: "bg-green-600",
   },
   {
     title: "TastyBites",
@@ -64,5 +70,6 @@ export const projects: Project[] = [
     color: "bg-red-500",
     tech: ["Next.js", "TypeScript", "Tailwind"],
     url: "https://github.com/eujennifferlino/TastyBites",
+    iconBg: "bg-orange-500",
   },
 ] 

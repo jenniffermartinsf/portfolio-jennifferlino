@@ -13,7 +13,7 @@ export const ProjectsGrid = () => {
       initial="hidden" 
       animate="visible"
     >
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 gap-6 items-stretch">
         {projects.map((project) => (
           <motion.div key={project.title} variants={itemVariants}>
             <ProjectCard project={project} />

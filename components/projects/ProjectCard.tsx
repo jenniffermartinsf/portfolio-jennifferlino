@@ -11,6 +11,15 @@ interface ProjectCardProps {
   project: Project
 }
 
+const iconBgMap: Record<string, string> = {
+  "Travel Planner": "bg-violet-600",
+  "Formosus Barber": "bg-blue-600",
+  "CookApp": "bg-yellow-400",
+  "Expert Delivery": "bg-red-500",
+  "MoneyMaster": "bg-green-600",
+  "TastyBites": "bg-orange-500",
+}
+
 export const ProjectCard = ({ project }: ProjectCardProps) => {
   return (
     <motion.div
@@ -22,9 +31,11 @@ export const ProjectCard = ({ project }: ProjectCardProps) => {
           <CardContent className="p-0">
             <div className="flex items-start gap-4">
               <div
-                className={`p-3 rounded-xl ${project.color} text-white group-hover:scale-110 transition-transform duration-300`}
+                className={`p-3 rounded-xl ${iconBgMap[project.title] || "bg-gray-300"} flex items-center justify-center`}
               >
-                <project.icon size={24} />
+                <span className="text-white">
+                  <project.icon size={24} />
+                </span>
               </div>
 
               <div className="flex-1">
