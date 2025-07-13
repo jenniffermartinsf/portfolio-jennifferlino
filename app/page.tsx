@@ -369,10 +369,14 @@ export default function Portfolio() {
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ delay: 0.2, duration: 0.5 }}
                 >
-                  <Avatar className="w-48 h-48 aspect-square mx-auto mb-6 border-4 border-white shadow-lg">
-                    <AvatarImage src="/profile.jpg" alt="Jennifferlino" className="object-cover" />
-                    <AvatarFallback>JL</AvatarFallback>
-                  </Avatar>
+                  <div className="relative w-48 h-48 mx-auto mb-6">
+                    <div className="absolute inset-0 rounded-full p-[3px] bg-gradient-to-tr from-white via-gray-400 to-black animate-gradient-spin">
+                      <Avatar className="w-full h-full aspect-square border-4 border-white shadow-lg">
+                        <AvatarImage src="/profile.jpg" alt="Jennifferlino" className="object-cover" />
+                        <AvatarFallback>JL</AvatarFallback>
+                      </Avatar>
+                    </div>
+                  </div>
 
                   <h1 className={`text-3xl font-bold text-gray-900 mb-2 ${poppins.className}`}>Jenniffer Lino</h1>
 

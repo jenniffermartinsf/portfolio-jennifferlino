@@ -93,3 +93,13 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+@keyframes gradient-spin {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.animate-gradient-spin {
+  background-size: 200% 200%;
+  animation: gradient-spin 1.5s linear infinite;
+  filter: blur(0.5px);
+}
