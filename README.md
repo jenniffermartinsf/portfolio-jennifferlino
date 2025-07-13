@@ -305,7 +305,7 @@ export const itemVariants = {
 
 ## 🚀 Deploy
 
-
+**Acesse o site:** [Demonstração](https://portfolio-jennifferlino.vercel.app/)
 
 ## 📄 Licença
 
