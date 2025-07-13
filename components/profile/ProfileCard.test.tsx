@@ -10,10 +10,11 @@ jest.mock('@/lib/data/social-links', () => ({
 }))
 
 describe('ProfileCard', () => {
-  it('renderiza nome, cargo e botão de contato', () => {
+  it('renderiza nome, cargo e botões de ação', () => {
     render(<ProfileCard />)
     expect(screen.getByText(/jenniffer lino/i)).toBeInTheDocument()
     expect(screen.getByText(/desenvolvedora/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /download cv/i })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /vamos conversar/i })).toBeInTheDocument()
   })
 
@@ -29,5 +30,13 @@ describe('ProfileCard', () => {
     
     expect(githubLink).toBeInTheDocument();
     expect(linkedinLink).toBeInTheDocument();
+  })
+
+  it('tem botão de download CV clicável', () => {
+    render(<ProfileCard />)
+    
+    const downloadButton = screen.getByRole('button', { name: /download cv/i })
+    expect(downloadButton).toBeInTheDocument()
+    expect(downloadButton).not.toBeDisabled()
   })
 }) 

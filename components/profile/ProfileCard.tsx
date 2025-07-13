@@ -5,12 +5,22 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
+import { Download } from "lucide-react"
 import { socialLinks } from "@/lib/data/social-links"
 import { containerVariants, itemVariants } from "@/lib/animations/variants"
 import { inter, poppins } from "@/lib/fonts"
 import { CONTACT_EMAIL } from "@/lib/constants"
 
 export const ProfileCard = () => {
+  const handleDownloadCV = () => {
+    const link = document.createElement('a')
+    link.href = '/JENNIFFER-FERREIRA_FS.pdf'
+    link.download = 'JENNIFFER-FERREIRA_FS.pdf'
+    document.body.appendChild(link)
+    link.click()
+    document.body.removeChild(link)
+  }
+
   return (
     <motion.div
       className="lg:col-span-4"
@@ -60,6 +70,7 @@ export const ProfileCard = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`p-3 rounded-full text-gray-600 transition-all duration-300 hover:scale-110 ${social.color}`}
+                aria-label={social.name}
               >
                 <social.icon size={24} />
               </Link>
@@ -67,8 +78,25 @@ export const ProfileCard = () => {
           ))}
         </motion.div>
 
-        {/* Action Button */}
-        <motion.div variants={containerVariants} initial="hidden" animate="visible">
+        {/* Action Buttons */}
+        <motion.div 
+          className="space-y-4"
+          variants={containerVariants} 
+          initial="hidden" 
+          animate="visible"
+        >
+          {/* Download CV Button */}
+          <motion.div variants={itemVariants}>
+            <Button 
+              onClick={handleDownloadCV}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg"
+            >
+              <Download size={20} />
+              Download CV
+            </Button>
+          </motion.div>
+
+          {/* Contact Button */}
           <motion.div variants={itemVariants}>
             <Link href={`mailto:${CONTACT_EMAIL}`}>
               <Button className="w-full bg-gray-900 hover:bg-gray-800 text-white py-3 rounded-xl font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg">
