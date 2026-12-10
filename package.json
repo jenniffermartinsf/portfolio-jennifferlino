@@ -8,7 +8,9 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
-    "test": "vitest run"
+    "test": "vitest run",
+    "check:links": "node scripts/check-links.mjs",
+    "verify": "pnpm check && pnpm test && pnpm build && pnpm check:links"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",

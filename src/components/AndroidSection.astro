@@ -61,6 +61,7 @@ const cases = await getCases(locale, 'android');
   }
   .app-card {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 24px;
     align-content: start;
     background: var(--md-sys-color-tertiary-container);
@@ -74,6 +75,7 @@ const cases = await getCases(locale, 'android');
   }
   .visual {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     place-items: center;
   }
   .visual :global(.phone) {
@@ -81,6 +83,7 @@ const cases = await getCases(locale, 'android');
   }
   .arch {
     margin: 0;
+    min-inline-size: 0;
     inline-size: min(100%, 330px);
     border-radius: var(--radius-l);
     background: var(--md-sys-color-surface);
