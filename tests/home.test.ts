@@ -35,11 +35,16 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
   test('sections come in the spec order', () => {
     const ids =
       locale === 'en'
-        ? ['id="work"', 'id="android"', 'id="changelog"', 'id="ninja"', 'id="contact"']
-        : ['id="trabalho"', 'id="android"', 'id="changelog"', 'id="ninja"', 'id="contato"'];
+        ? ['id="work"', 'id="android"', 'id="changelog"', 'id="how-i-work"', 'id="contact"']
+        : ['id="trabalho"', 'id="android"', 'id="changelog"', 'id="como-eu-trabalho"', 'id="contato"'];
     const positions = ids.map((id) => html[locale].indexOf(id));
     for (const p of positions) expect(p).toBeGreaterThan(-1);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
+  });
+
+  test('principles section has a plain title, no ninja reference', () => {
+    expect(html[locale]).toContain(locale === 'en' ? 'How I work' : 'Como eu trabalho');
+    expect(html[locale].toLowerCase()).not.toContain('ninja');
   });
 
   test('links every social profile', () => {

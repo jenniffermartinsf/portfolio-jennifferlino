@@ -122,6 +122,7 @@ Ordem: **Trabalho antes de Android** (impacto em produção é a prova mais fort
 - **Colua é privado e vai continuar assim** (app comercial, será monetizado). O estudo de caso **não linka código**: mostra arquitetura, decisões e, quando houver, telas, tudo no próprio site. Nenhum trecho de código do Colua é publicado sem ela aprovar.
 - **Redes:** LinkedIn `https://www.linkedin.com/in/jennifferlinof/`, GitHub `https://github.com/jenniffermartinsf`, YouTube `https://www.youtube.com/@jenniffermartinsf`, Instagram `https://www.instagram.com/jennimartinsf/`, TikTok `https://www.tiktok.com/@jennimartinsf`.
 - A Jenniffer aprovou o design e pediu para começar o desenvolvimento.
+- **10/12/2026:** a seção "Meu jeito ninja" passou a se chamar **"Como eu trabalho"** (EN "How I work"), porque quem lê não entendia a referência. O aceno ao Naruto fica só no cobre da paleta. O botão do currículo em inglês virou "CV (PT-BR)". Ela pediu animações no estilo expressivo do Material, sempre respeitando o movimento reduzido.
 
 **Decisões minhas (Claude), que a Jenniffer pode corrigir:**
 - **Contato:** só as redes acima; nenhum e-mail ou telefone aparece no HTML do site. LinkedIn e GitHub vêm primeiro; YouTube, Instagram e TikTok ficam no contato e no rodapé.

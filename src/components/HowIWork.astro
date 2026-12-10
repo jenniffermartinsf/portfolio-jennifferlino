@@ -1,5 +1,5 @@
 ---
-import { NINJA } from '../data/ninja';
+import { PRINCIPLES } from '../data/principles';
 import { t, type Locale } from '../i18n/ui';
 
 interface Props {
@@ -8,12 +8,12 @@ interface Props {
 const { locale } = Astro.props;
 ---
 
-<section id="ninja" class="section container" aria-labelledby="ninja-title">
-  <h2 id="ninja-title" class="section-title">{t(locale, 'nav.ninja')}</h2>
-  <p class="section-lead">{t(locale, 'section.ninja.lead')}</p>
+<section id={locale === 'en' ? 'how-i-work' : 'como-eu-trabalho'} class="section container" aria-labelledby="principles-title">
+  <h2 id="principles-title" class="section-title">{t(locale, 'nav.principles')}</h2>
+  <p class="section-lead">{t(locale, 'section.principles.lead')}</p>
   <ol class="principles">
     {
-      NINJA[locale].map((p, i) => (
+      PRINCIPLES[locale].map((p, i) => (
         <li class="card principle">
           <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{p.title}</h3>

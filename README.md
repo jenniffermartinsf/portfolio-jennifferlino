@@ -42,7 +42,7 @@ O texto fica em Markdown, sem mexer em componente. Cada arquivo existe nas duas 
 - **Changelog:** `src/content/changelog/{pt-br,en}/v*.md`. O campo `order` define a posição (maior = mais recente), e `current: true` mostra o selo "Atual".
 - **Estudos de caso:** `src/content/cases/{pt-br,en}/<slug>.md`. O frontmatter traz título, status, stack, números (`stats`), vídeos (`media`), links e equipe. O corpo é o texto da página. `kind: work` publica em `/trabalho/<slug>`, e `kind: android` em `/projetos/<slug>`.
 - **Textos curtos da interface:** `src/i18n/ui.ts`.
-- **Redes sociais:** `src/data/social.ts`. **Princípios do "Meu jeito ninja":** `src/data/ninja.ts`.
+- **Redes sociais:** `src/data/social.ts`. **Princípios do "Como eu trabalho":** `src/data/principles.ts`.
 - **Mídia:** vídeos MP4 e posters WebP em `public/media/<projeto>/`. O currículo fica em `public/curriculo/`.
 
 ## Como adicionar um papel de parede

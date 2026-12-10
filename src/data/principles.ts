@@ -1,6 +1,6 @@
 import type { Locale } from '../i18n/ui';
 
-export const NINJA: Record<Locale, { title: string; text: string }[]> = {
+export const PRINCIPLES: Record<Locale, { title: string; text: string }[]> = {
   'pt-br': [
     {
       title: 'Aprendo em público',
