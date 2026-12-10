@@ -1,0 +1,115 @@
+---
+import { getChangelog } from '../content/queries';
+import { t, type Locale, type UiKey } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const entries = await getChangelog(locale);
+const groups = [
+  ['added', 'changelog.added'],
+  ['changed', 'changelog.changed'],
+  ['learned', 'changelog.learned'],
+] as const satisfies readonly (readonly [string, UiKey])[];
+---
+
+<section id="changelog" class="section container" aria-labelledby="changelog-title">
+  <h2 id="changelog-title" class="section-title" data-reveal>{t(locale, 'nav.changelog')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.changelog.lead')}</p>
+  <ol class="releases">
+    {
+      entries.map((e) => (
+        <li class="release" data-reveal>
+          <div class="meta">
+            <span class="version">{e.data.version}</span>
+            <span class="period">{e.data.period}</span>
+            {e.data.current && <span class="chip chip-accent">{t(locale, 'changelog.current')}</span>}
+          </div>
+          <div class="notes">
+            <h3>{e.data.title}</h3>
+            {groups.map(([field, key]) =>
+              e.data[field].length > 0 ? (
+                <div class="group">
+                  <h4>{t(locale, key)}</h4>
+                  <ul>
+                    {e.data[field].map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null,
+            )}
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .releases {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .release {
+    display: grid;
+    gap: 12px 32px;
+    border-radius: var(--radius-l);
+    background: var(--md-sys-color-surface-container);
+    padding: clamp(20px, 3vw, 28px);
+  }
+  @media (min-width: 760px) {
+    .release {
+      grid-template-columns: 180px 1fr;
+    }
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    align-items: center;
+    align-content: start;
+  }
+  @media (min-width: 760px) {
+    .meta {
+      flex-direction: column;
+      align-items: start;
+    }
+  }
+  .version {
+    font-size: 1.6rem;
+    font-weight: 750;
+    color: var(--md-sys-color-primary);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .period {
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: 0.925rem;
+  }
+  h3 {
+    font-size: 1.25rem;
+  }
+  .group {
+    margin-top: 12px;
+  }
+  h4 {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  ul {
+    margin: 4px 0 0;
+    padding-left: 1.2em;
+  }
+  li::marker {
+    color: var(--md-sys-color-primary);
+  }
+</style>

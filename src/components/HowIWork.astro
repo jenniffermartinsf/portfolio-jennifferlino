@@ -1,0 +1,62 @@
+---
+import { PRINCIPLES } from '../data/principles';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section id={locale === 'en' ? 'how-i-work' : 'como-eu-trabalho'} class="section container" aria-labelledby="principles-title">
+  <h2 id="principles-title" class="section-title" data-reveal>{t(locale, 'nav.principles')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.principles.lead')}</p>
+  <ol class="principles">
+    {
+      PRINCIPLES[locale].map((p, i) => (
+        <li class="card principle" data-reveal>
+          <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 860px) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .principle {
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+  }
+  .number {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .principle h3 {
+    margin-top: 16px;
+    font-size: 1.25rem;
+  }
+  .principle p {
+    margin: 8px 0 0;
+  }
+</style>

@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import { alternatePath } from '../i18n/routes';
+import type { Locale } from '../i18n/ui';
+import { t } from '../i18n/ui';
+import { SITE } from '../lib/site';
+import { bootstrapScript, defaultTokenCss, wallpaperCss } from '../lib/theme-bootstrap';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  pathname: string;
+}
+
+const { locale, title, description, pathname } = Astro.props;
+const css = wallpaperCss();
+const htmlLang = locale === 'en' ? 'en' : 'pt-BR';
+const ogLocale = locale === 'en' ? 'en_US' : 'pt_BR';
+const url = (path: string) => new URL(path, SITE).href;
+const ptHref = url(alternatePath(pathname, 'pt-br'));
+const enHref = url(alternatePath(pathname, 'en'));
+const canonical = locale === 'en' ? enHref : ptHref;
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline set:html={bootstrapScript(css)} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="pt-BR" href={ptHref} />
+    <link rel="alternate" hreflang="en" href={enHref} />
+    <link rel="alternate" hreflang="x-default" href={ptHref} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={locale === 'en' ? 'pt_BR' : 'en_US'} />
+    <meta name="theme-color" content="#a54e1c" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <style is:inline set:html={defaultTokenCss(css)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo">{t(locale, 'skip.link')}</a>
+    <slot />
+    <script>
+      import { initThemeControls } from '../lib/theme-client';
+      initThemeControls();
+    </script>
+  </body>
+</html>

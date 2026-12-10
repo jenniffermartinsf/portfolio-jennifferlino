@@ -1,0 +1,106 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/foto-perfil.png';
+import { socialById } from '../data/social';
+import { t, type Locale } from '../i18n/ui';
+import { RESUME_PATH } from '../lib/site';
+import WallpaperPicker from './WallpaperPicker.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const linkedin = socialById('linkedin');
+const github = socialById('github');
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-card">
+    <Image
+      class="photo"
+      src={photo}
+      alt={t(locale, 'hero.photoAlt')}
+      widths={[280, 420, 560]}
+      sizes="(min-width: 860px) 280px, 200px"
+      loading="eager"
+      fetchpriority="high"
+      data-enter
+    />
+    <div class="text">
+      <span class="chip chip-accent" data-enter style="--enter-index:1">{t(locale, 'hero.badge')}</span>
+      <h1 id="hero-title" data-enter style="--enter-index:2">{t(locale, 'hero.headline')}</h1>
+      <p class="role" data-enter style="--enter-index:3">Jenniffer Martins · {t(locale, 'hero.role')}</p>
+      <p class="intro" data-enter style="--enter-index:4">{t(locale, 'hero.intro')}</p>
+      <div class="buttons" data-enter style="--enter-index:5">
+        <a class="btn btn-filled" href={RESUME_PATH} target="_blank" rel="noopener">{t(locale, 'cta.resume')}</a>
+        <a class="btn btn-tonal" href={linkedin.href} target="_blank" rel="noopener">{linkedin.label}</a>
+        <a class="btn btn-tonal" href={github.href} target="_blank" rel="noopener">{github.label}</a>
+      </div>
+      <div class="wallpaper js-only" data-enter style="--enter-index:6">
+        <span class="wallpaper-label" aria-hidden="true">{t(locale, 'wallpaper.label')}</span>
+        <WallpaperPicker locale={locale} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-card {
+    display: grid;
+    gap: clamp(20px, 4vw, 48px);
+    align-items: center;
+    border-radius: var(--radius-xl);
+    background: var(--md-sys-color-surface-container-high);
+    padding: clamp(24px, 5vw, 56px);
+  }
+  @media (min-width: 860px) {
+    .hero-card {
+      grid-template-columns: 280px 1fr;
+    }
+  }
+  .photo {
+    inline-size: min(200px, 60vw);
+    block-size: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: 50% 30%;
+    border-radius: 42% 58% 55% 45% / 50% 44% 56% 50%;
+    background: var(--md-sys-color-tertiary-container);
+  }
+  @media (min-width: 860px) {
+    .photo {
+      inline-size: 280px;
+    }
+  }
+  h1 {
+    margin-top: 16px;
+    font-size: clamp(2rem, 5.2vw, 3.4rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    max-width: 18ch;
+  }
+  .role {
+    margin: 16px 0 0;
+    font-weight: 600;
+    color: var(--md-sys-color-primary);
+  }
+  .intro {
+    margin: 8px 0 0;
+    max-width: 56ch;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+  .wallpaper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+    font-size: 0.875rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+</style>

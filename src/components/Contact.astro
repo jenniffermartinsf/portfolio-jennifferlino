@@ -1,0 +1,45 @@
+---
+import { SOCIAL } from '../data/social';
+import { t, type Locale } from '../i18n/ui';
+import { RESUME_PATH } from '../lib/site';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section id={locale === 'en' ? 'contact' : 'contato'} class="section container" aria-labelledby="contact-title">
+  <div class="card contact" data-reveal>
+    <h2 id="contact-title" class="section-title">{t(locale, 'nav.contact')}</h2>
+    <p class="section-lead">{t(locale, 'section.contact.lead')}</p>
+    <ul class="links">
+      {
+        SOCIAL.map((s, i) => (
+          <li>
+            <a class:list={['btn', i === 0 ? 'btn-filled' : 'btn-tonal']} href={s.href} target="_blank" rel="noopener">
+              {s.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a class="btn btn-tonal" href={RESUME_PATH} target="_blank" rel="noopener">{t(locale, 'cta.resume')}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .contact {
+    background: var(--md-sys-color-surface-container-high);
+  }
+  .links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+</style>

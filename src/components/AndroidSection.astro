@@ -1,0 +1,128 @@
+---
+import { getCases, slugOf } from '../content/queries';
+import { casePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
+import PhoneMedia from './PhoneMedia.astro';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const cases = await getCases(locale, 'android');
+---
+
+<section id="android" class="section container" aria-labelledby="android-title">
+  <h2 id="android-title" class="section-title" data-reveal>{t(locale, 'nav.android')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.android.lead')}</p>
+  <div class="grid">
+    {
+      cases.map((entry) => {
+        const media = entry.data.media?.[0];
+        return (
+          <article class="card app-card" data-reveal>
+            <div class="visual">
+              {media ? (
+                <PhoneMedia src={media.src} poster={media.poster} alt={media.alt} />
+              ) : (
+                entry.data.architecture && (
+                  <figure class="arch">
+                    <figcaption>{t(locale, 'case.architecture')}</figcaption>
+                    <pre>{entry.data.architecture.trimEnd()}</pre>
+                  </figure>
+                )
+              )}
+            </div>
+            <div class="body">
+              <span class="chip chip-accent">{t(locale, 'case.status.inProgress')}</span>
+              <h3>{entry.data.title}</h3>
+              <p class="tagline">{entry.data.tagline}</p>
+              <p class="context">{entry.data.context}</p>
+              <ul class="chips">
+                {entry.data.stack.slice(0, 6).map((s) => (
+                  <li class="chip">{s}</li>
+                ))}
+              </ul>
+              <a class="btn btn-filled" href={casePath(locale, 'android', slugOf(entry))}>
+                {t(locale, 'case.read')}
+                <span class="visually-hidden">: {entry.data.title}</span>
+              </a>
+            </div>
+          </article>
+        );
+      })
+    }
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 20px;
+  }
+  .app-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    align-content: start;
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+  @media (min-width: 600px) {
+    .app-card {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+    }
+  }
+  .visual {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+  }
+  .visual :global(.phone) {
+    inline-size: 200px;
+  }
+  .arch {
+    margin: 0;
+    min-inline-size: 0;
+    inline-size: min(100%, 330px);
+    border-radius: var(--radius-l);
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    padding: 16px;
+  }
+  .arch figcaption {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .arch pre {
+    margin: 8px 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  .body {
+    display: grid;
+    gap: 12px;
+    align-content: start;
+    justify-items: start;
+  }
+  h3 {
+    font-size: 1.6rem;
+  }
+  .tagline,
+  .context {
+    margin: 0;
+  }
+  .context {
+    font-size: 0.925rem;
+  }
+  .chips .chip {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+import { alternatePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+const { locale, pathname } = Astro.props;
+const other: Locale = locale === 'en' ? 'pt-br' : 'en';
+---
+
+<a class="lang" href={alternatePath(pathname, other)} hreflang={other === 'en' ? 'en' : 'pt-BR'} lang={other === 'en' ? 'en' : 'pt-BR'}>
+  <span aria-hidden="true">{other === 'en' ? 'EN' : 'PT'}</span>
+  <span class="visually-hidden">{t(locale, 'lang.switch')}</span>
+</a>
+
+<style>
+  .lang {
+    display: inline-grid;
+    place-items: center;
+    min-inline-size: 44px;
+    block-size: 44px;
+    padding-inline: 12px;
+    border-radius: var(--radius-pill);
+    background: var(--md-sys-color-surface-container);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+</style>

@@ -1,324 +1,137 @@
-# 🚀 Portfolio Jenniffer Lino
+# Portfólio · Jenniffer Martins
 
-Novo portfólio pessoal desenvolvido com Next.js 15, TypeScript e Tailwind CSS, apresentando projetos de forma moderna, minimalista e interativa.
+Portfólio de desenvolvedora Android, em português (`/`) e inglês (`/en`). A carreira aparece como as notas de versão de um app, e os projetos como estudos de caso. O visual segue o Material You: as cores saem de uma cor base, e o visitante pode trocar o "papel de parede".
 
-## 📋 Índice
+Produção: https://portfolio-jennifferlino.vercel.app
 
-- [Sobre o Projeto](#sobre-o-projeto)
-- [Tecnologias Utilizadas](#tecnologias-utilizadas)
-- [Arquitetura do Projeto](#arquitetura-do-projeto)
-- [Estrutura de Diretórios](#estrutura-de-diretórios)
-- [Instalação e Configuração](#instalação-e-configuração)
-- [Scripts Disponíveis](#scripts-disponíveis)
-- [Componentes](#componentes)
-- [Dados e Configurações](#dados-e-configurações)
-- [Animações](#animações)
-- [Deploy](#deploy)
-- [Contribuição](#contribuição)
-- [Licença](#licença)
+## Páginas
 
-## 🎯 Sobre o Projeto
+| Português | Inglês | Conteúdo |
+|---|---|---|
+| `/` | `/en` | Home: hero, Trabalho, Android, Changelog, Como eu trabalho e Contato |
+| `/trabalho/repertorio` | `/en/work/repertorio` | Estudo de caso da Repertório (app em produção) |
+| `/projetos/nori` | `/en/projects/nori` | Estudo de caso do Nori Weather (hackathon, em equipe) |
+| `/projetos/colua` | `/en/projects/colua` | Estudo de caso do Colua (código privado) |
 
-Este portfólio foi desenvolvido para apresentar de forma profissional os meus projetos e habilidades. O projeto utiliza tecnologias modernas e segue boas práticas de desenvolvimento, oferecendo uma experiência visual atrativa e responsiva.
+O botão de idioma leva sempre à página equivalente no outro idioma. O currículo é o mesmo PDF em português nas duas versões; em inglês, o botão se chama "CV (PT-BR)".
 
-### ✨ Características
+## Stack
 
-- **Design Responsivo**: Adaptável a todos os dispositivos
-- **Animações Suaves**: Utilizando Framer Motion
-- **Performance Otimizada**: Next.js 15 com otimizações automáticas
-- **Acessibilidade**: Seguindo padrões WCAG
-- **SEO Otimizado**: Meta tags e estrutura semântica
-- **Background Interativo**: Canvas-based particle animation
+- [Astro 7](https://astro.build), site estático com i18n nativo e content collections
+- TypeScript estrito
+- [`@material/material-color-utilities`](https://github.com/material-foundation/material-color-utilities) para gerar as paletas (esquema `SchemeFidelity`)
+- Google Sans Flex (`@fontsource-variable/google-sans-flex`)
+- Vitest, com a Container API do Astro e testes sobre o HTML gerado
+- Hospedagem na Vercel
 
-## 🛠️ Tecnologias Utilizadas
+Não há framework de UI no navegador. O JavaScript do cliente se resume ao tema, ao seletor de papel de parede, à transição de cor e aos vídeos que tocam ao rolar a página.
 
-### Frontend
-- **[Next.js 15](https://nextjs.org/)** - Framework React com App Router
-- **[TypeScript](https://www.typescriptlang.org/)** - Tipagem estática
-- **[Tailwind CSS](https://tailwindcss.com/)** - Framework CSS utilitário
-- **[Framer Motion](https://www.framer.com/motion/)** - Biblioteca de animações
-- **[Lucide React](https://lucide.dev/)** - Ícones modernos
+## Como rodar
 
-### UI Components
-- **[shadcn/ui](https://ui.shadcn.com/)** - Componentes reutilizáveis
-- **[Radix UI](https://www.radix-ui.com/)** - Primitivos acessíveis
+Requisitos: Node 22.12 ou mais novo (o projeto usa o 24) e pnpm 10. A versão do pnpm está fixada no `packageManager` do `package.json`; com o Corepack ativo (`corepack enable`), ela é usada automaticamente.
 
-### Fontes
-- **[Google Fonts](https://fonts.google.com/)** - Inter e Poppins
-
-### Desenvolvimento
-- **[ESLint](https://eslint.org/)** - Linting de código
-- **[Prettier](https://prettier.io/)** - Formatação de código
-- **[pnpm](https://pnpm.io/)** - Gerenciador de pacotes
-
-## 🏗️ Arquitetura do Projeto
-
-O projeto segue uma **arquitetura híbrida** que combina:
-
-### Component-Based Architecture
-- Componentes modulares e reutilizáveis
-- Separação clara de responsabilidades
-- Hierarquia bem definida
-
-### Feature-Based Organization
-```
-components/
-├── backgrounds/     # Feature: Backgrounds
-├── profile/         # Feature: Profile
-├── projects/        # Feature: Projects  
-└── layout/          # Feature: Layout
-```
-
-### Layered Architecture
-```
-lib/                # Data & Business Logic Layer
-├── data/           # Data access
-├── animations/     # Business logic
-├── fonts.ts        # Configuration
-└── constants.ts    # Constants
-
-components/         # Presentation Layer
-└── [features]/     # UI Components
-
-app/                # Routing Layer
-└── page.tsx        # Page composition
-```
-
-## 📁 Estrutura de Diretórios
-
-```
-portfolio-jennifferlino/
-├── app/                    # Next.js App Router
-│   ├── globals.css        # Estilos globais
-│   ├── layout.tsx         # Layout principal
-│   └── page.tsx           # Página inicial
-├── components/            # Componentes React
-│   ├── ui/               # Componentes base (shadcn/ui)
-│   │   ├── avatar.tsx
-│   │   ├── button.tsx
-│   │   └── card.tsx
-│   ├── backgrounds/      # Componentes de background
-│   │   └── ParticleBackground.tsx
-│   ├── profile/          # Componentes de perfil
-│   │   └── ProfileCard.tsx
-│   ├── projects/         # Componentes de projetos
-│   │   ├── ProjectCard.tsx
-│   │   └── ProjectsGrid.tsx
-│   └── layout/           # Componentes de layout
-│       └── Footer.tsx
-├── lib/                  # Utilitários e configurações
-│   ├── data/            # Dados da aplicação
-│   │   ├── social-links.ts
-│   │   └── projects.ts
-│   ├── animations/      # Variantes de animação
-│   │   └── variants.ts
-│   ├── fonts.ts         # Configuração de fontes
-│   ├── constants.ts     # Constantes da aplicação
-│   └── utils.ts         # Funções utilitárias
-├── hooks/               # Custom hooks
-│   └── use-mobile.tsx
-├── public/              # Arquivos estáticos
-│   ├── favicon.ico
-│   └── profile.jpg
-├── styles/              # Estilos adicionais
-│   └── globals.css
-├── .gitignore
-├── components.json      # Configuração shadcn/ui
-├── next.config.mjs      # Configuração Next.js
-├── package.json
-├── postcss.config.mjs   # Configuração PostCSS
-├── tailwind.config.ts   # Configuração Tailwind
-└── tsconfig.json        # Configuração TypeScript
-```
-
-## 🚀 Instalação e Configuração
-
-### Pré-requisitos
-
-- Node.js 18+ 
-- pnpm (recomendado) ou npm
-
-### Passos para Instalação
-
-1. **Clone o repositório**
-```bash
-git clone https://github.com/eujennifferlino/portfolio-jennifferlino.git
-cd portfolio-jennifferlino
-```
-
-2. **Instale as dependências**
 ```bash
 pnpm install
-# ou
-npm install
 ```
 
-3. **Configure as variáveis de ambiente**
-```bash
-cp .env.example .env.local
-```
-
-4. **Execute o projeto em desenvolvimento**
 ```bash
 pnpm dev
-# ou
-npm run dev
 ```
 
-5. **Acesse o projeto**
+| Script | O que faz |
+|---|---|
+| `pnpm dev` | servidor de desenvolvimento em http://localhost:4321 |
+| `pnpm build` | gera o site em `dist/` |
+| `pnpm preview` | serve o `dist/` localmente |
+| `pnpm test` | roda os testes; faz um build antes, porque parte dos testes lê o HTML gerado |
+| `pnpm check` | checagem de tipos do Astro |
+| `pnpm check:links` | confere se todo link interno de `dist/` aponta para um arquivo que existe, e lista os externos |
+| `pnpm verify` | checagem de tipos, testes, build e links, em sequência. Rode antes de cada push |
+
+## Estrutura
+
 ```
-http://localhost:3000
-```
-
-## 📜 Scripts Disponíveis
-
-```json
-{
-  "dev": "next dev",           # Servidor de desenvolvimento
-  "build": "next build",       # Build de produção
-  "start": "next start",       # Servidor de produção
-  "lint": "next lint",         # Verificação de linting
-  "type-check": "tsc --noEmit" # Verificação de tipos TypeScript
-}
-```
-
-## 🧩 Componentes
-
-### ProfileCard
-Componente responsável pela exibição do perfil profissional.
-
-**Localização**: `components/profile/ProfileCard.tsx`
-
-**Funcionalidades**:
-- Avatar com animação de gradiente
-- Informações pessoais
-- Links para redes sociais
-- Botão de contato
-
-**Props**: Nenhuma (dados vindos de `lib/data/social-links.ts`)
-
-### ProjectCard
-Componente para exibição individual de projetos.
-
-**Localização**: `components/projects/ProjectCard.tsx`
-
-**Props**:
-```typescript
-interface ProjectCardProps {
-  project: Project
-}
+src/
+  content/         changelog e estudos de caso em Markdown, uma pasta por idioma
+  content.config.ts  schema do frontmatter
+  i18n/            textos curtos da interface (ui.ts) e rotas por idioma (routes.ts)
+  data/            redes sociais e princípios do "Como eu trabalho"
+  components/      seções da home, página de estudo de caso, seletor de tema e de papel de parede
+  layouts/Base.astro  <head>, hreflang, Open Graph e o script de tema
+  lib/             geração das paletas, contraste e o código do tema no navegador
+  styles/          global.css e motion.css
+  pages/           rotas em português e em inglês
+public/
+  media/<projeto>/ vídeos MP4 e posters WebP
+  curriculo/       currículo em PDF
+scripts/check-links.mjs
+tests/
 ```
 
-**Funcionalidades**:
-- Ícone do projeto
-- Título e descrição
-- Tecnologias utilizadas
-- Link externo
+## Como editar o conteúdo
 
-### ProjectsGrid
-Grid responsivo para exibição de todos os projetos.
+O texto fica em Markdown, sem mexer em componente. Cada arquivo existe nas duas línguas, com o mesmo nome.
 
-**Localização**: `components/projects/ProjectsGrid.tsx`
+- **Changelog:** `src/content/changelog/{pt-br,en}/v*.md`. O campo `order` define a posição (maior = mais recente), e `current: true` mostra o selo "Atual".
+- **Estudos de caso:** `src/content/cases/{pt-br,en}/<slug>.md`. O frontmatter traz título, status, contexto, stack, números (`stats`), vídeos (`media`), links, equipe e, opcionalmente, a árvore de módulos (`architecture`). O corpo é o texto da página. `kind: work` publica em `/trabalho/<slug>`, e `kind: android` em `/projetos/<slug>`.
+- **Textos curtos da interface:** `src/i18n/ui.ts`. Um teste confere se toda chave existe nos dois idiomas.
+- **Redes sociais:** `src/data/social.ts`. **Princípios do "Como eu trabalho":** `src/data/principles.ts`.
 
-**Funcionalidades**:
-- Layout responsivo (2 colunas em desktop)
-- Animações de entrada
-- Integração com Framer Motion
+Se um estudo de caso existir em um idioma só, ou tiver `kind` diferente entre os dois, **o build falha** com a lista do que está faltando. Assim, o botão de idioma nunca aponta para uma página que não existe.
 
-### ParticleBackground
-Background animado usando Canvas API.
+### Vídeos dos apps
 
-**Localização**: `components/backgrounds/ParticleBackground.tsx`
+Coloque o MP4 em `public/media/<projeto>/` e gere o poster (o primeiro quadro, em WebP com 360 px de largura). Depois aponte os dois no `media` do estudo de caso:
 
-**Funcionalidades**:
-- Partículas animadas
-- Conexões entre partículas próximas
-- Responsivo ao redimensionamento
-- Performance otimizada
-
-## 📊 Dados e Configurações
-
-### Social Links
-**Arquivo**: `lib/data/social-links.ts`
-
-```typescript
-interface SocialLink {
-  name: string
-  url: string
-  icon: React.ComponentType<{ size?: number }>
-  color: string
-}
+```yaml
+media:
+  - src: "/media/nori/chat-ia.mp4"
+    poster: "/media/nori/chat-ia.webp"
+    alt: "Descrição do que o vídeo mostra"
 ```
 
-### Projects
-**Arquivo**: `lib/data/projects.ts`
+Os vídeos não têm som, tocam em loop só enquanto estão na tela e sempre mostram os controles. Quem ativa "reduzir movimento" no sistema vê o poster e toca o vídeo se quiser.
 
-```typescript
-interface Project {
-  title: string
-  description: string
-  icon: React.ComponentType<{ size?: number }>
-  color: string
-  tech: string[]
-  url: string
-}
-```
+### Currículo
 
-### Constants
-**Arquivo**: `lib/constants.ts`
+Substitua `public/curriculo/jenniffer-martins-android.pdf` mantendo o mesmo nome. Os botões das duas versões apontam para esse caminho.
 
-```typescript
-export const CONTACT_EMAIL = "jennifferdeveloper@gmail.com"
-export const COMPANY_NAME = "LINO TECNOLOGIA DA INFORMAÇÃO"
-export const CURRENT_YEAR = "2025"
-```
+## Tema e papéis de parede
 
-## 🎬 Animações
+Os tokens de cor (`--md-sys-color-*`) de todos os papéis de parede, nos temas claro e escuro, são calculados no build. Um script pequeno no topo do `<head>` aplica a escolha salva antes da primeira pintura, sem piscar a cor errada. Sem JavaScript ou sem `localStorage`, o site usa o cobre e segue o tema do sistema.
 
-### Framer Motion Variants
-**Arquivo**: `lib/animations/variants.ts`
+Para adicionar um papel de parede:
 
-```typescript
-export const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1 }
-  }
-}
+1. Acrescente uma entrada em `WALLPAPERS`, em `src/lib/theme.ts`, com `id`, a cor base (`seed`) e o nome nos dois idiomas.
+2. Rode `pnpm test`. O teste de contraste confere, nos temas claro e escuro, se o texto tem pelo menos 4,5:1 sobre o fundo e se a cor de destaque tem pelo menos 3:1 sobre a superfície e sobre os containers dos cards.
 
-export const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5 }
-  }
-}
-```
+## Animações
 
-### Animações Implementadas
-- **Entrada de componentes**: Fade in com stagger
-- **Hover effects**: Scale e shadow transitions
-- **Particle animation**: Canvas-based background
-- **Avatar rotation**: Gradiente animado
+As animações ficam em `src/styles/motion.css`, inteiras dentro de `@media (prefers-reduced-motion: no-preference)`. Quem pede menos movimento no sistema vê a página parada.
 
-## 🚀 Deploy
+- **Entrada do hero:** elementos com `data-enter` aparecem em sequência; a ordem vem de `style="--enter-index:N"`. A foto entra com um pequeno giro e depois a forma dela "respira" devagar.
+- **Ao rolar:** elementos com `data-reveal` sobem e aparecem quando entram na tela. É só CSS (scroll-driven animations); em navegador sem suporte, tudo aparece no lugar, sem animação.
+- **Hover:** cards e botões sobem um pouco. Usa a propriedade `translate`, separada do `transform` das outras animações.
+- **Troca de tema e de papel de parede:** a cor nova se espalha num círculo a partir do botão clicado (View Transitions, em `src/lib/theme-client.ts`).
 
-**Acesse o site:** [Demonstração](https://portfolio-jennifferlino.vercel.app/)
+## Testes
 
-## 📄 Licença
+`pnpm test` cobre, entre outros:
 
-Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+- contraste de todas as paletas;
+- rotas e troca de idioma para a página equivalente;
+- paridade de conteúdo entre os idiomas e os números dos estudos de caso;
+- ordem das seções da home, redes sociais e ausência de e-mail, telefone ou links privados no HTML;
+- vídeos sem autoplay e com controles;
+- regras de movimento;
+- o verificador de links.
 
-## 👤 Autor
+## Deploy
 
-**Jenniffer Lino**
-- GitHub: [@eujennifferlino](https://github.com/eujennifferlino)
-- LinkedIn: [jennifferlinof](https://www.linkedin.com/in/jennifferlinof/)
-- YouTube: [@linocanalofc](https://www.youtube.com/@linocanalofc)
-- Instagram: [@jennifferlmd](https://www.instagram.com/jennifferlmd)
+A Vercel publica o `main` em produção e gera um preview para cada branch que recebe push. O `vercel.json` define o framework como Astro. Os previews são protegidos pela Vercel: só quem está logado na conta consegue abrir.
 
----
+## Observações
 
-⭐ Se este projeto te ajudou, considere dar uma estrela no repositório! 
+- `patches/` corrige imports sem extensão na versão 0.4.0 do `@material/material-color-utilities`. O patch é aplicado pelo pnpm 10 (`pnpm-workspace.yaml`). Ao atualizar a biblioteca, confira se ele ainda é necessário.
+- O código do Colua é privado. O estudo de caso descreve a arquitetura, mas não linka o repositório.
+- O Nori é um projeto de equipe. O estudo de caso credita as quatro pessoas e descreve só o que foi feito pela Jenniffer.
