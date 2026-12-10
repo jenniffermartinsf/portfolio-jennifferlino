@@ -37,9 +37,9 @@ describe('Base layout', () => {
 
   test('declares hreflang alternates for the equivalent page', async () => {
     const html = await renderBase('pt-br', '/projetos/nori');
-    expect(html).toContain('hreflang="pt-BR" href="https://portfolio-jennifferlino.vercel.app/projetos/nori"');
-    expect(html).toContain('hreflang="en" href="https://portfolio-jennifferlino.vercel.app/en/projects/nori"');
-    expect(html).toContain('hreflang="x-default" href="https://portfolio-jennifferlino.vercel.app/projetos/nori"');
+    expect(html).toContain('hreflang="pt-BR" href="https://jenniffermartinsdev.vercel.app/projetos/nori"');
+    expect(html).toContain('hreflang="en" href="https://jenniffermartinsdev.vercel.app/en/projects/nori"');
+    expect(html).toContain('hreflang="x-default" href="https://jenniffermartinsdev.vercel.app/projetos/nori"');
   });
 
   test('sets lang and Open Graph locale', async () => {

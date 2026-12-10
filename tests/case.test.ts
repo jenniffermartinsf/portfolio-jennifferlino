@@ -1,4 +1,4 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { DIST, page } from './dist';
@@ -49,4 +49,11 @@ test('case pages render the markdown body and a way back home', () => {
   expect(html).toContain('160 dos 271');
   expect(html).toMatch(/href="\/#trabalho"/);
   expect(page('en/projects/colua')).toMatch(/href="\/en#android"/);
+});
+
+test('sitemap and canonical URLs use the production domain', () => {
+  const sitemap = readFileSync(join(DIST, 'sitemap-0.xml'), 'utf8');
+  expect(sitemap).toContain('https://jenniffermartinsdev.vercel.app/projetos/nori');
+  expect(sitemap).not.toContain('portfolio-jennifferlino.vercel.app');
+  expect(page('')).toContain('rel="canonical" href="https://jenniffermartinsdev.vercel.app/"');
 });
