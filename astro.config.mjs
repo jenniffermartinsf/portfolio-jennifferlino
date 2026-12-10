@@ -14,4 +14,9 @@ export default defineConfig({
     defaultLocale: 'pt-br',
     routing: { prefixDefaultLocale: false },
   },
+  vite: {
+    // material-color-utilities 0.4.0 ships an extensionless ESM import
+    // (dynamiccolor/color_spec_2025.js → './dynamic_color'); bundling it lets Vite resolve it.
+    ssr: { noExternal: ['@material/material-color-utilities'] },
+  },
 });
