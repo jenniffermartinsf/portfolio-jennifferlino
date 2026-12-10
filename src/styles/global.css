@@ -108,7 +108,7 @@ html:not(.js) .js-only {
 }
 
 .section {
-  padding-block: clamp(48px, 8vw, 88px);
+  padding-block: clamp(40px, 6vw, 64px);
   scroll-margin-top: 16px;
 }
 

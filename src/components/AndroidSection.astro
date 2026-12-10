@@ -59,11 +59,6 @@ const cases = await getCases(locale, 'android');
     display: grid;
     gap: 20px;
   }
-  @media (min-width: 960px) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
-    }
-  }
   .app-card {
     display: grid;
     gap: 24px;
@@ -73,7 +68,8 @@ const cases = await getCases(locale, 'android');
   }
   @media (min-width: 600px) {
     .app-card {
-      grid-template-columns: auto 1fr;
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
     }
   }
   .visual {
@@ -85,7 +81,7 @@ const cases = await getCases(locale, 'android');
   }
   .arch {
     margin: 0;
-    inline-size: min(100%, 260px);
+    inline-size: min(100%, 330px);
     border-radius: var(--radius-l);
     background: var(--md-sys-color-surface);
     color: var(--md-sys-color-on-surface);
@@ -100,7 +96,7 @@ const cases = await getCases(locale, 'android');
   }
   .arch pre {
     margin: 8px 0 0;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     line-height: 1.5;
     overflow-x: auto;
     font-family: ui-monospace, 'SF Mono', Menlo, monospace;
