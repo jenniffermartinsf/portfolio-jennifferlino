@@ -125,7 +125,7 @@ Ordem: **Trabalho antes de Android** (impacto em produção é a prova mais fort
 
 **Decisões minhas (Claude), que a Jenniffer pode corrigir:**
 - **Contato:** só as redes acima; nenhum e-mail ou telefone aparece no HTML do site. LinkedIn e GitHub vêm primeiro; YouTube, Instagram e TikTok ficam no contato e no rodapé.
-- **Currículo na versão EN:** linka o mesmo PDF em português, com o rótulo "Résumé (PT-BR)", até existir uma versão em inglês.
+- **Currículo na versão EN:** linka o mesmo PDF em português, com o rótulo "CV (PT-BR)" (escolha da Jenniffer em 10/12/2026), até existir uma versão em inglês.
 - **Números do site seguem o currículo:** onde o LinkedIn e o currículo divergirem, vale o currículo.
 - **Contagem de commits do Nori:** o número muda conforme a contagem (40/54 no `HEAD`, 50/65 em `--all`). O site **não publica a contagem**: descreve o que ela fez e diz "principal contribuidora".
 - **Troca de versão:** a v2 é validada no preview da Vercel do branch `v2` e só depois entra no `main`. O preset de framework do projeto na Vercel muda de Next.js para Astro. Não são necessários redirects, porque a v1 tem uma única página.

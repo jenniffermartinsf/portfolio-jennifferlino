@@ -54,7 +54,7 @@ const en: Record<UiKey, string> = {
   'hero.intro':
     "I've been a mobile developer for two and a half years, with an app in production for 25,000 students. Today I build with Kotlin and Jetpack Compose.",
   'hero.photoAlt': 'Photo of Jenniffer Martins, with short curly copper hair and glasses, smiling',
-  'cta.resume': 'Résumé (PT-BR)',
+  'cta.resume': 'CV (PT-BR)',
   'nav.work': 'Work',
   'nav.android': 'Android',
   'nav.changelog': 'Changelog',

@@ -15,8 +15,8 @@ test('hero headline matches the spec', () => {
   expect(t('en', 'hero.headline')).toBe('I spent 8 years listening to users. Now I build what they use.');
 });
 
-test('EN résumé label says the PDF is in Portuguese', () => {
-  expect(t('en', 'cta.resume')).toBe('Résumé (PT-BR)');
+test('EN CV label says the PDF is in Portuguese', () => {
+  expect(t('en', 'cta.resume')).toBe('CV (PT-BR)');
 });
 
 test('casePath builds localized case URLs', () => {
