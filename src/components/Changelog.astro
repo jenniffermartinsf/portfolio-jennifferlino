@@ -15,12 +15,12 @@ const groups = [
 ---
 
 <section id="changelog" class="section container" aria-labelledby="changelog-title">
-  <h2 id="changelog-title" class="section-title">{t(locale, 'nav.changelog')}</h2>
-  <p class="section-lead">{t(locale, 'section.changelog.lead')}</p>
+  <h2 id="changelog-title" class="section-title" data-reveal>{t(locale, 'nav.changelog')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.changelog.lead')}</p>
   <ol class="releases">
     {
       entries.map((e) => (
-        <li class="release">
+        <li class="release" data-reveal>
           <div class="meta">
             <span class="version">{e.data.version}</span>
             <span class="period">{e.data.period}</span>

@@ -12,14 +12,14 @@ const cases = await getCases(locale, 'android');
 ---
 
 <section id="android" class="section container" aria-labelledby="android-title">
-  <h2 id="android-title" class="section-title">{t(locale, 'nav.android')}</h2>
-  <p class="section-lead">{t(locale, 'section.android.lead')}</p>
+  <h2 id="android-title" class="section-title" data-reveal>{t(locale, 'nav.android')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.android.lead')}</p>
   <div class="grid">
     {
       cases.map((entry) => {
         const media = entry.data.media?.[0];
         return (
-          <article class="card app-card">
+          <article class="card app-card" data-reveal>
             <div class="visual">
               {media ? (
                 <PhoneMedia src={media.src} poster={media.poster} alt={media.alt} />

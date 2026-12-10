@@ -10,7 +10,7 @@ const { locale } = Astro.props;
 ---
 
 <section id={locale === 'en' ? 'contact' : 'contato'} class="section container" aria-labelledby="contact-title">
-  <div class="card contact">
+  <div class="card contact" data-reveal>
     <h2 id="contact-title" class="section-title">{t(locale, 'nav.contact')}</h2>
     <p class="section-lead">{t(locale, 'section.contact.lead')}</p>
     <ul class="links">

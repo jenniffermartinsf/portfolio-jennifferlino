@@ -9,12 +9,12 @@ const { locale } = Astro.props;
 ---
 
 <section id={locale === 'en' ? 'how-i-work' : 'como-eu-trabalho'} class="section container" aria-labelledby="principles-title">
-  <h2 id="principles-title" class="section-title">{t(locale, 'nav.principles')}</h2>
-  <p class="section-lead">{t(locale, 'section.principles.lead')}</p>
+  <h2 id="principles-title" class="section-title" data-reveal>{t(locale, 'nav.principles')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.principles.lead')}</p>
   <ol class="principles">
     {
       PRINCIPLES[locale].map((p, i) => (
-        <li class="card principle">
+        <li class="card principle" data-reveal>
           <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <h3>{p.title}</h3>
           <p>{p.text}</p>

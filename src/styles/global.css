@@ -1,4 +1,5 @@
 @import '@fontsource-variable/google-sans-flex';
+@import './motion.css';
 
 :root {
   --font-sans: 'Google Sans Flex Variable', 'Google Sans', 'Roboto Flex', system-ui, sans-serif;

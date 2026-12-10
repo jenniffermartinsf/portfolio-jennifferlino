@@ -1,0 +1,136 @@
+/*
+ * Motion, in the Material 3 "expressive" spirit. Everything lives inside this one media query,
+ * so visitors who ask their system for less motion get a still page. Content never depends on
+ * an animation to appear: the entrance and the scroll reveal only start from a hidden state
+ * while the animation itself is running.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    --ease-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+    --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  /* Hero: the pieces arrive one after another (order set by --enter-index). */
+  @keyframes enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes enter-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.82) rotate(-8deg);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  [data-enter] {
+    animation: enter-up 700ms var(--ease-emphasized-decelerate) both;
+    animation-delay: calc(var(--enter-index, 0) * 90ms + 120ms);
+  }
+
+  /* The photo pops in, then its organic shape keeps breathing slowly. */
+  @keyframes blob-breathe {
+    0% {
+      border-radius: 42% 58% 55% 45% / 50% 44% 56% 50%;
+    }
+    50% {
+      border-radius: 56% 44% 41% 59% / 44% 58% 42% 56%;
+    }
+    100% {
+      border-radius: 47% 53% 61% 39% / 58% 47% 53% 42%;
+    }
+  }
+
+  .photo[data-enter] {
+    animation:
+      enter-pop 900ms var(--ease-emphasized-decelerate) both,
+      blob-breathe 14s ease-in-out 900ms infinite alternate;
+  }
+
+  /* Sections and cards rise in as they scroll into view. CSS-only (scroll-driven animations);
+     browsers without support simply show everything in place. */
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(40px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    [data-reveal] {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+
+  /* Cards lift on hover. `translate` is separate from the `transform` the reveal animates,
+     so the two never fight. */
+  .card,
+  .release {
+    transition:
+      translate 320ms var(--ease-standard),
+      box-shadow 320ms var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    .card:hover,
+    .release:hover {
+      translate: 0 -4px;
+      box-shadow: 0 14px 30px -18px rgb(0 0 0 / 0.4);
+    }
+  }
+
+  .chip,
+  .btn,
+  .icon-button,
+  .lang {
+    transition:
+      filter 200ms var(--ease-standard),
+      transform 200ms var(--ease-standard),
+      translate 200ms var(--ease-standard);
+  }
+
+  @media (hover: hover) {
+    .btn:hover,
+    .lang:hover,
+    .icon-button:hover {
+      translate: 0 -1px;
+    }
+  }
+
+  /* Theme and wallpaper changes spread as a circle from the control that was pressed
+     (View Transitions; --vt-x / --vt-y are set by theme-client.ts). */
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-new(root) {
+    animation: theme-spread 650ms var(--ease-emphasized-decelerate);
+  }
+
+  @keyframes theme-spread {
+    from {
+      clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+    to {
+      clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%));
+    }
+  }
+}

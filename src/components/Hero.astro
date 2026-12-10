@@ -24,18 +24,19 @@ const github = socialById('github');
       sizes="(min-width: 860px) 280px, 200px"
       loading="eager"
       fetchpriority="high"
+      data-enter
     />
     <div class="text">
-      <span class="chip chip-accent">{t(locale, 'hero.badge')}</span>
-      <h1 id="hero-title">{t(locale, 'hero.headline')}</h1>
-      <p class="role">Jenniffer Martins · {t(locale, 'hero.role')}</p>
-      <p class="intro">{t(locale, 'hero.intro')}</p>
-      <div class="buttons">
+      <span class="chip chip-accent" data-enter style="--enter-index:1">{t(locale, 'hero.badge')}</span>
+      <h1 id="hero-title" data-enter style="--enter-index:2">{t(locale, 'hero.headline')}</h1>
+      <p class="role" data-enter style="--enter-index:3">Jenniffer Martins · {t(locale, 'hero.role')}</p>
+      <p class="intro" data-enter style="--enter-index:4">{t(locale, 'hero.intro')}</p>
+      <div class="buttons" data-enter style="--enter-index:5">
         <a class="btn btn-filled" href={RESUME_PATH} target="_blank" rel="noopener">{t(locale, 'cta.resume')}</a>
         <a class="btn btn-tonal" href={linkedin.href} target="_blank" rel="noopener">{linkedin.label}</a>
         <a class="btn btn-tonal" href={github.href} target="_blank" rel="noopener">{github.label}</a>
       </div>
-      <div class="wallpaper js-only">
+      <div class="wallpaper js-only" data-enter style="--enter-index:6">
         <span class="wallpaper-label" aria-hidden="true">{t(locale, 'wallpaper.label')}</span>
         <WallpaperPicker locale={locale} />
       </div>

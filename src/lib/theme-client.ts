@@ -56,14 +56,35 @@ export function applyTheme(mode: Mode | 'system'): void {
   store(THEME_KEY, mode === 'system' ? null : mode);
 }
 
+/**
+ * Runs a color change as a circle spreading from the control that was pressed. Falls back to an
+ * instant change without View Transitions support or when the visitor prefers reduced motion.
+ */
+function withSpread(origin: HTMLElement, change: () => void): void {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || typeof document.startViewTransition !== 'function') {
+    change();
+    return;
+  }
+  const r = origin.getBoundingClientRect();
+  const root = document.documentElement;
+  root.style.setProperty('--vt-x', `${r.left + r.width / 2}px`);
+  root.style.setProperty('--vt-y', `${r.top + r.height / 2}px`);
+  document.startViewTransition(change);
+}
+
 export function initThemeControls(): void {
   syncPressed();
   document.querySelectorAll<HTMLButtonElement>('[data-wallpaper-id]').forEach((b) => {
-    b.addEventListener('click', () => applyWallpaper(b.dataset.wallpaperId as WallpaperId));
+    b.addEventListener('click', () => {
+      const id = b.dataset.wallpaperId as WallpaperId;
+      if (id === document.documentElement.dataset.wallpaper) return;
+      withSpread(b, () => applyWallpaper(id));
+    });
   });
   document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
     b.addEventListener('click', () => {
-      applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
+      withSpread(b, () => applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'));
     });
   });
   // Follow the system while the visitor hasn't picked a theme.

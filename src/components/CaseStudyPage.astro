@@ -26,7 +26,7 @@ const statusKey = data.status === 'production' ? 'case.status.production' : 'cas
   <main id="conteudo" class="container case">
     <a class="back" href={backHref}>← {t(locale, 'case.back')}</a>
 
-    <header class="case-header">
+    <header class="case-header" data-enter>
       <span class:list={['chip', data.status === 'production' ? '' : 'chip-accent']}>{t(locale, statusKey)}</span>
       <h1>{data.title}</h1>
       <p class="tagline">{data.tagline}</p>
@@ -61,19 +61,19 @@ const statusKey = data.status === 'production' ? 'case.status.production' : 'cas
       <aside class="side">
         {
           data.architecture && (
-            <section class="card side-card">
+            <section class="card side-card" data-reveal>
               <h2>{t(locale, 'case.architecture')}</h2>
               <pre>{data.architecture.trimEnd()}</pre>
             </section>
           )
         }
-        <section class="card side-card">
+        <section class="card side-card" data-reveal>
           <h2>{t(locale, 'case.stack')}</h2>
           <ul class="chips">{data.stack.map((s) => <li class="chip">{s}</li>)}</ul>
         </section>
         {
           data.team && (
-            <section class="card side-card">
+            <section class="card side-card" data-reveal>
               <h2>{t(locale, 'case.team')}</h2>
               <ul class="list">
                 {data.team.map((m) => (
@@ -90,7 +90,7 @@ const statusKey = data.status === 'production' ? 'case.status.production' : 'cas
         }
         {
           data.links && data.links.length > 0 && (
-            <section class="card side-card">
+            <section class="card side-card" data-reveal>
               <h2>{t(locale, 'case.links')}</h2>
               <ul class="list">
                 {data.links.map((l) => (

@@ -11,11 +11,11 @@ const cases = await getCases(locale, 'work');
 ---
 
 <section id={locale === 'en' ? 'work' : 'trabalho'} class="section container" aria-labelledby="work-title">
-  <h2 id="work-title" class="section-title">{t(locale, 'nav.work')}</h2>
-  <p class="section-lead">{t(locale, 'section.work.lead')}</p>
+  <h2 id="work-title" class="section-title" data-reveal>{t(locale, 'nav.work')}</h2>
+  <p class="section-lead" data-reveal>{t(locale, 'section.work.lead')}</p>
   {
     cases.map((entry) => (
-      <article class="card work-card">
+      <article class="card work-card" data-reveal>
         <div class="head">
           <div>
             <h3>{entry.data.title}</h3>
