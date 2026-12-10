@@ -1,0 +1,62 @@
+---
+import { NINJA } from '../data/ninja';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<section id="ninja" class="section container" aria-labelledby="ninja-title">
+  <h2 id="ninja-title" class="section-title">{t(locale, 'nav.ninja')}</h2>
+  <p class="section-lead">{t(locale, 'section.ninja.lead')}</p>
+  <ol class="principles">
+    {
+      NINJA[locale].map((p, i) => (
+        <li class="card principle">
+          <span class="number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+        </li>
+      ))
+    }
+  </ol>
+</section>
+
+<style>
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 860px) {
+    .principles {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .principle {
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .number {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    border-radius: 50%;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  h3 {
+    margin-top: 16px;
+    font-size: 1.25rem;
+  }
+  p {
+    margin: 8px 0 0;
+  }
+</style>

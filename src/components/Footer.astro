@@ -1,0 +1,59 @@
+---
+import { SOCIAL } from '../data/social';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<footer class="footer container">
+  <p>© {new Date().getFullYear()} Jenniffer Martins</p>
+  <ul>
+    {
+      SOCIAL.map((s) => (
+        <li>
+          <a href={s.href} target="_blank" rel="noopener">
+            {s.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="note">
+    <a href="https://github.com/jenniffermartinsf/portfolio-jennifferlino" target="_blank" rel="noopener">{t(locale, 'footer.note')}</a>
+  </p>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 32px 48px;
+    font-size: 0.925rem;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  p {
+    margin: 0;
+  }
+  ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    margin: 0;
+    padding: 0;
+  }
+  a {
+    color: inherit;
+    display: inline-block;
+    padding-block: 10px;
+  }
+  .note {
+    flex-basis: 100%;
+  }
+</style>

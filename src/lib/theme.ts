@@ -21,21 +21,23 @@ export const WALLPAPERS: ReadonlyArray<{
   { id: 'petroleo', seed: '#3E5B6E', label: { 'pt-br': 'Petróleo', en: 'Petrol' } },
 ];
 
+const mdc = new MaterialDynamicColors();
+
 const TOKENS = {
-  primary: MaterialDynamicColors.primary,
-  'on-primary': MaterialDynamicColors.onPrimary,
-  'primary-container': MaterialDynamicColors.primaryContainer,
-  'on-primary-container': MaterialDynamicColors.onPrimaryContainer,
-  'secondary-container': MaterialDynamicColors.secondaryContainer,
-  'on-secondary-container': MaterialDynamicColors.onSecondaryContainer,
-  'tertiary-container': MaterialDynamicColors.tertiaryContainer,
-  'on-tertiary-container': MaterialDynamicColors.onTertiaryContainer,
-  surface: MaterialDynamicColors.surface,
-  'on-surface': MaterialDynamicColors.onSurface,
-  'on-surface-variant': MaterialDynamicColors.onSurfaceVariant,
-  'surface-container': MaterialDynamicColors.surfaceContainer,
-  'surface-container-high': MaterialDynamicColors.surfaceContainerHigh,
-  'outline-variant': MaterialDynamicColors.outlineVariant,
+  primary: mdc.primary(),
+  'on-primary': mdc.onPrimary(),
+  'primary-container': mdc.primaryContainer(),
+  'on-primary-container': mdc.onPrimaryContainer(),
+  'secondary-container': mdc.secondaryContainer(),
+  'on-secondary-container': mdc.onSecondaryContainer(),
+  'tertiary-container': mdc.tertiaryContainer(),
+  'on-tertiary-container': mdc.onTertiaryContainer(),
+  surface: mdc.surface(),
+  'on-surface': mdc.onSurface(),
+  'on-surface-variant': mdc.onSurfaceVariant(),
+  'surface-container': mdc.surfaceContainer(),
+  'surface-container-high': mdc.surfaceContainerHigh(),
+  'outline-variant': mdc.outlineVariant(),
 } satisfies Record<string, DynamicColor>;
 
 export type TokenName = keyof typeof TOKENS;

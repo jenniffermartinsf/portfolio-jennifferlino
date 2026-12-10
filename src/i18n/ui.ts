@@ -10,7 +10,7 @@ const ptBr = {
   'hero.badge': 'v4.0 · Android nativo',
   'hero.intro':
     'Sou dev mobile há dois anos e meio, com app em produção para 25 mil estudantes. Hoje construo em Kotlin e Jetpack Compose.',
-  'hero.photoAlt': 'Foto de Jenniffer Martins, de cabelo cacheado cor de cobre, sorrindo',
+  'hero.photoAlt': 'Foto de Jenniffer Martins, de cabelo curto cacheado cor de cobre e óculos, sorrindo',
   'cta.resume': 'Currículo',
   'nav.work': 'Trabalho',
   'nav.android': 'Android',
@@ -53,7 +53,7 @@ const en: Record<UiKey, string> = {
   'hero.badge': 'v4.0 · Native Android',
   'hero.intro':
     "I've been a mobile developer for two and a half years, with an app in production for 25,000 students. Today I build with Kotlin and Jetpack Compose.",
-  'hero.photoAlt': 'Photo of Jenniffer Martins, with curly copper hair, smiling',
+  'hero.photoAlt': 'Photo of Jenniffer Martins, with short curly copper hair and glasses, smiling',
   'cta.resume': 'Résumé (PT-BR)',
   'nav.work': 'Work',
   'nav.android': 'Android',

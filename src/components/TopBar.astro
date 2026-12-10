@@ -1,0 +1,41 @@
+---
+import { homePath } from '../i18n/routes';
+import type { Locale } from '../i18n/ui';
+import LangSwitch from './LangSwitch.astro';
+import ThemeToggle from './ThemeToggle.astro';
+
+interface Props {
+  locale: Locale;
+  pathname: string;
+}
+const { locale, pathname } = Astro.props;
+---
+
+<header class="topbar container">
+  <a class="brand" href={homePath(locale)}>Jenniffer Martins</a>
+  <div class="actions">
+    <LangSwitch locale={locale} pathname={pathname} />
+    <ThemeToggle locale={locale} />
+  </div>
+</header>
+
+<style>
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-block: 16px;
+  }
+  .brand {
+    font-weight: 700;
+    color: var(--md-sys-color-on-surface);
+    text-decoration: none;
+    font-size: 1.05rem;
+  }
+  .actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+</style>

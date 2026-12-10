@@ -1,0 +1,75 @@
+---
+import { getCases, slugOf } from '../content/queries';
+import { casePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const cases = await getCases(locale, 'work');
+---
+
+<section id={locale === 'en' ? 'work' : 'trabalho'} class="section container" aria-labelledby="work-title">
+  <h2 id="work-title" class="section-title">{t(locale, 'nav.work')}</h2>
+  <p class="section-lead">{t(locale, 'section.work.lead')}</p>
+  {
+    cases.map((entry) => (
+      <article class="card work-card">
+        <div class="head">
+          <div>
+            <h3>{entry.data.title}</h3>
+            <p class="tagline">{entry.data.tagline}</p>
+            <p class="context">{entry.data.context}</p>
+          </div>
+          <span class="chip">{t(locale, 'case.status.production')}</span>
+        </div>
+        <dl class="stats">
+          {entry.data.stats.map((s) => (
+            <div class="stat">
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+        <a class="btn btn-filled" href={casePath(locale, 'work', slugOf(entry))}>
+          {t(locale, 'case.read')}
+          <span class="visually-hidden">: {entry.data.title}</span>
+        </a>
+      </article>
+    ))
+  }
+</section>
+
+<style>
+  .work-card {
+    display: grid;
+    gap: 24px;
+    background: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+  .work-card .stat {
+    background: var(--md-sys-color-surface);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: start;
+  }
+  h3 {
+    font-size: clamp(1.5rem, 3.5vw, 2rem);
+  }
+  .tagline {
+    margin: 8px 0 0;
+    font-size: 1.1rem;
+  }
+  .context {
+    margin: 4px 0 0;
+    font-size: 0.925rem;
+  }
+  .btn {
+    justify-self: start;
+  }
+</style>
