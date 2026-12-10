@@ -66,6 +66,16 @@ test('repertorio (pt-br) carries the CV numbers', () => {
   for (const v of ['1,8 → 4,7', '2.500+ → 180', '0% → 100%', '25 mil+']) expect(values).toContain(v);
 });
 
+test('nori carries the numbers from master (10/12/2026)', () => {
+  const pt = (read('cases', 'pt-br', 'nori').data.stats as { value: string }[]).map((s) => s.value);
+  const en = (read('cases', 'en', 'nori').data.stats as { value: string }[]).map((s) => s.value);
+  for (const v of ['15 de 19', '~78%', '18 de 22']) expect(pt).toContain(v);
+  for (const v of ['15 of 19', '~78%', '18 of 22']) expect(en).toContain(v);
+  expect(pt).not.toContain('9 de 11');
+  expect(read('cases', 'pt-br', 'nori').content).toContain('Gemini');
+  expect(read('cases', 'en', 'nori').content).toContain('METAR');
+});
+
 test('no private links or contact data in content', () => {
   const forbidden = ['colua-app', 'eujennifferlino', '@gmail.com', 'mailto:', '94465'];
   for (const collection of ['changelog', 'cases']) {
