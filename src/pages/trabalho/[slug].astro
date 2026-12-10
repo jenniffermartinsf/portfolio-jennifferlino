@@ -1,9 +1,10 @@
 ---
 import type { GetStaticPaths } from 'astro';
 import CaseStudyPage from '../../components/CaseStudyPage.astro';
-import { getCases, slugOf, type CaseEntry } from '../../content/queries';
+import { assertLocaleParity, getCases, slugOf, type CaseEntry } from '../../content/queries';
 
 export const getStaticPaths = (async () => {
+  await assertLocaleParity();
   const cases = await getCases('pt-br', 'work');
   return cases.map((entry) => ({ params: { slug: slugOf(entry) }, props: { entry } }));
 }) satisfies GetStaticPaths;

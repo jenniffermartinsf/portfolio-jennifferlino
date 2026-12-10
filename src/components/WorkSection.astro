@@ -45,8 +45,12 @@ const cases = await getCases(locale, 'work');
   .work-card {
     display: grid;
     gap: 24px;
-    background: var(--md-sys-color-primary-container);
-    color: var(--md-sys-color-on-primary-container);
+    background: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .work-card .chip {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
   }
   .work-card .stat {
     background: var(--md-sys-color-surface);

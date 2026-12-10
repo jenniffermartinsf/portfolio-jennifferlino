@@ -27,6 +27,11 @@ describe.each(WALLPAPERS.flatMap((w) => MODES.map((m) => [w.id, w.seed, m] as co
     test('on-primary-container on primary-container >= 4.5', () => {
       expect(contrastRatio(t['on-primary-container'], t['primary-container'])).toBeGreaterThanOrEqual(4.5);
     });
+    test('primary stands out on the card containers (>= 3)', () => {
+      expect(contrastRatio(t.primary, t['secondary-container'])).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(t.primary, t['surface-container-high'])).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(t.primary, t['surface-container'])).toBeGreaterThanOrEqual(3);
+    });
     test('primary on surface >= 3', () => {
       expect(contrastRatio(t.primary, t.surface)).toBeGreaterThanOrEqual(3);
     });

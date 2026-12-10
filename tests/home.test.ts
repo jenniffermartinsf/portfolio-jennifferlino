@@ -85,4 +85,5 @@ test('PhoneMedia never autoplays on its own', async () => {
   expect(out).toMatch(/<video[^>]*\smuted/);
   expect(out).toMatch(/<video[^>]*\splaysinline/);
   expect(out).not.toMatch(/\sautoplay[\s>=]/);
+  expect(out).toMatch(/<video[^>]*\scontrols/);
 });

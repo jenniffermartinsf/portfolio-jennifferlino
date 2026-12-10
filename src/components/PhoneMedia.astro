@@ -8,7 +8,7 @@ const { src, poster, alt } = Astro.props;
 ---
 
 <figure class="phone">
-  <video muted loop playsinline preload="none" poster={poster} data-autoplay aria-label={alt} width="720" height="1600">
+  <video muted loop playsinline controls preload="none" poster={poster} data-autoplay aria-label={alt} width="720" height="1600">
     <source src={src} type="video/mp4" />
   </video>
   <figcaption class="visually-hidden">{alt}</figcaption>
@@ -30,8 +30,6 @@ const { src, poster, alt } = Astro.props;
       { threshold: 0.4 },
     );
     videos.forEach((v) => io.observe(v));
-  } else {
-    videos.forEach((v) => v.setAttribute('controls', ''));
   }
 </script>
 
