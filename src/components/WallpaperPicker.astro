@@ -1,0 +1,60 @@
+---
+import { WALLPAPERS } from '../lib/theme';
+import { t, type Locale } from '../i18n/ui';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+---
+
+<div class="picker js-only" role="group" aria-label={t(locale, 'wallpaper.label')}>
+  {
+    WALLPAPERS.map((w, i) => (
+      <button
+        type="button"
+        class="swatch"
+        data-wallpaper-id={w.id}
+        aria-label={w.label[locale]}
+        aria-pressed={i === 0 ? 'true' : 'false'}
+        style={`--swatch:${w.seed}`}
+      />
+    ))
+  }
+</div>
+
+<style>
+  .picker {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .swatch {
+    inline-size: 32px;
+    block-size: 32px;
+    border-radius: 50%;
+    border: 0;
+    padding: 0;
+    background: var(--swatch);
+    cursor: pointer;
+    box-shadow: 0 0 0 2px var(--md-sys-color-surface-container-high);
+    transition: box-shadow 160ms ease, transform 160ms ease;
+  }
+  .swatch:hover {
+    transform: scale(1.08);
+  }
+  .swatch[aria-pressed='true'] {
+    box-shadow:
+      0 0 0 2px var(--md-sys-color-surface-container-high),
+      0 0 0 4px var(--md-sys-color-on-surface);
+  }
+  /* 44px touch target without growing the dot */
+  .swatch {
+    position: relative;
+  }
+  .swatch::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+  }
+</style>

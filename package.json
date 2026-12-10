@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/google-sans-flex": "^5.3.5",
     "@material/material-color-utilities": "^0.4.0",
     "astro": "^7.4.14"
   },
