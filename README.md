@@ -2,7 +2,7 @@
 
 Portfólio de desenvolvedora Android, em português (`/`) e inglês (`/en`). A carreira aparece como as notas de versão de um app, e os projetos como estudos de caso. O visual segue o Material You: as cores saem de uma cor base, e o visitante pode trocar o "papel de parede".
 
-Produção: https://portfolio-jennifferlino.vercel.app
+Produção: https://jenniffermartinsdev.vercel.app
 
 ## Páginas
 
