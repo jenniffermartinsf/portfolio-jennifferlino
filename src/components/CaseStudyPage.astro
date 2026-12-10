@@ -1,0 +1,235 @@
+---
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { slugOf, type CaseEntry } from '../content/queries';
+import { casePath, homePath } from '../i18n/routes';
+import { t, type Locale } from '../i18n/ui';
+import TopBar from './TopBar.astro';
+import PhoneMedia from './PhoneMedia.astro';
+import Footer from './Footer.astro';
+
+interface Props {
+  entry: CaseEntry;
+  locale: Locale;
+}
+const { entry, locale } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const pathname = casePath(locale, data.kind, slugOf(entry));
+const sectionId = data.kind === 'android' ? 'android' : locale === 'en' ? 'work' : 'trabalho';
+const backHref = `${homePath(locale)}#${sectionId}`;
+const statusKey = data.status === 'production' ? 'case.status.production' : 'case.status.inProgress';
+---
+
+<Base locale={locale} title={`${data.title} · Jenniffer Martins`} description={data.tagline} pathname={pathname}>
+  <TopBar locale={locale} pathname={pathname} />
+  <main id="conteudo" class="container case">
+    <a class="back" href={backHref}>← {t(locale, 'case.back')}</a>
+
+    <header class="case-header">
+      <span class:list={['chip', data.status === 'production' ? '' : 'chip-accent']}>{t(locale, statusKey)}</span>
+      <h1>{data.title}</h1>
+      <p class="tagline">{data.tagline}</p>
+      <p class="context">{data.context}</p>
+      <dl class="stats">
+        {
+          data.stats.map((s) => (
+            <div class="stat">
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </header>
+
+    {
+      data.media && data.media.length > 0 && (
+        <section class="media" aria-label={t(locale, 'case.media')}>
+          {data.media.map((m) => (
+            <PhoneMedia src={m.src} poster={m.poster} alt={m.alt} />
+          ))}
+        </section>
+      )
+    }
+
+    <div class="layout">
+      <article class="prose">
+        <Content />
+      </article>
+
+      <aside class="side">
+        {
+          data.architecture && (
+            <section class="card side-card">
+              <h2>{t(locale, 'case.architecture')}</h2>
+              <pre>{data.architecture.trimEnd()}</pre>
+            </section>
+          )
+        }
+        <section class="card side-card">
+          <h2>{t(locale, 'case.stack')}</h2>
+          <ul class="chips">{data.stack.map((s) => <li class="chip">{s}</li>)}</ul>
+        </section>
+        {
+          data.team && (
+            <section class="card side-card">
+              <h2>{t(locale, 'case.team')}</h2>
+              <ul class="list">
+                {data.team.map((m) => (
+                  <li>
+                    {m.name}{' '}
+                    <a href={`https://github.com/${m.github}`} target="_blank" rel="noopener">
+                      @{m.github}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          data.links && data.links.length > 0 && (
+            <section class="card side-card">
+              <h2>{t(locale, 'case.links')}</h2>
+              <ul class="list">
+                {data.links.map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label} ↗
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+      </aside>
+    </div>
+  </main>
+  <Footer locale={locale} />
+</Base>
+
+<style>
+  .case {
+    padding-block: 8px 48px;
+  }
+  .back {
+    display: inline-block;
+    padding-block: 10px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .case-header {
+    display: grid;
+    gap: 12px;
+    justify-items: start;
+    margin-top: 16px;
+    border-radius: var(--radius-xl);
+    background: var(--md-sys-color-surface-container-high);
+    padding: clamp(24px, 5vw, 48px);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .tagline {
+    margin: 0;
+    font-size: clamp(1.1rem, 2.4vw, 1.35rem);
+    max-width: 50ch;
+  }
+  .context {
+    margin: 0;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .case-header .stats {
+    inline-size: 100%;
+    margin-top: 12px;
+  }
+  .media {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 32px 4px 8px;
+    scroll-snap-type: x mandatory;
+  }
+  .media :global(.phone) {
+    flex: 0 0 min(240px, 70vw);
+    scroll-snap-align: start;
+  }
+  .layout {
+    display: grid;
+    gap: 32px;
+    margin-top: 40px;
+  }
+  @media (min-width: 900px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) 320px;
+      align-items: start;
+    }
+  }
+  .prose {
+    max-width: 68ch;
+  }
+  .prose :global(h2) {
+    font-size: 1.5rem;
+    margin: 32px 0 8px;
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .prose :global(li) {
+    margin-block: 8px;
+  }
+  .prose :global(li::marker) {
+    color: var(--md-sys-color-primary);
+  }
+  .prose :global(code) {
+    font-size: 0.9em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    background: var(--md-sys-color-surface-container);
+  }
+  .side {
+    display: grid;
+    gap: 16px;
+  }
+  .side-card {
+    padding: 24px;
+  }
+  .side-card h2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 12px;
+  }
+  .side-card .chip {
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+  }
+  .side-card pre {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  .list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 4px;
+  }
+  .list li {
+    display: grid;
+  }
+  .list a {
+    justify-self: start;
+    padding-block: 4px 8px;
+  }
+</style>
