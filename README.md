@@ -10,6 +10,8 @@ Produção: https://jenniffermartinsdev.vercel.app
 |---|---|---|
 | `/` | `/en` | Home: hero, Trabalho, Android, Changelog, Como eu trabalho e Contato |
 | `/trabalho/repertorio` | `/en/work/repertorio` | Estudo de caso da Repertório (app em produção) |
+| `/projetos/bryqo` | `/en/projects/bryqo` | Estudo de caso do Bryqo (fundamentos da computação) |
+| `/projetos/parlee` | `/en/projects/parlee` | Estudo de caso do Parlee (tarefas da casa) |
 | `/projetos/nori` | `/en/projects/nori` | Estudo de caso do Nori Weather (hackathon, em equipe) |
 | `/projetos/colua` | `/en/projects/colua` | Estudo de caso do Colua (código privado) |
 
@@ -79,7 +81,7 @@ O texto fica em Markdown, sem mexer em componente. Cada arquivo existe nas duas 
 
 Se um estudo de caso existir em um idioma só, ou tiver `kind` diferente entre os dois, **o build falha** com a lista do que está faltando. Assim, o botão de idioma nunca aponta para uma página que não existe.
 
-### Vídeos dos apps
+### Vídeos e telas dos apps
 
 Coloque o MP4 em `public/media/<projeto>/` e gere o poster (o primeiro quadro, em WebP com 360 px de largura). Depois aponte os dois no `media` do estudo de caso:
 
@@ -89,6 +91,8 @@ media:
     poster: "/media/nori/chat-ia.webp"
     alt: "Descrição do que o vídeo mostra"
 ```
+
+Se o app ainda não tiver vídeo, deixe o `src` de fora: o `poster` aparece como uma tela parada, inteira, sem corte. Use capturas com 720 px de largura e dados de teste.
 
 Os vídeos não têm som, tocam em loop só enquanto estão na tela e sempre mostram os controles. Quem ativa "reduzir movimento" no sistema vê o poster e toca o vídeo se quiser.
 
