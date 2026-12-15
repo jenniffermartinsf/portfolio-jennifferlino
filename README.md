@@ -83,7 +83,7 @@ Se um estudo de caso existir em um idioma só, ou tiver `kind` diferente entre o
 
 ### Vídeos e telas dos apps
 
-Coloque o MP4 em `public/media/<projeto>/` e gere o poster (o primeiro quadro, em WebP com 360 px de largura). Depois aponte os dois no `media` do estudo de caso:
+Coloque o MP4 em `public/media/<projeto>/` e gere o poster (uma tela do app, em WebP). Depois aponte os dois no `media` do estudo de caso:
 
 ```yaml
 media:
