@@ -12,7 +12,7 @@ Produção: https://jenniffermartinsdev.vercel.app
 | `/trabalho/repertorio` | `/en/work/repertorio` | Estudo de caso da Repertório (app em produção) |
 | `/projetos/bryqo` | `/en/projects/bryqo` | Estudo de caso do Bryqo (fundamentos da computação) |
 | `/projetos/parlee` | `/en/projects/parlee` | Estudo de caso do Parlee (tarefas da casa) |
-| `/projetos/nori` | `/en/projects/nori` | Estudo de caso do Nori Weather (hackathon, em equipe) |
+| `/projetos/nori` | `/en/projects/nori` | Estudo de caso do Nori Weather (hackathon, em equipe, entregue) |
 | `/projetos/colua` | `/en/projects/colua` | Estudo de caso do Colua (código privado) |
 
 O botão de idioma leva sempre à página equivalente no outro idioma. O currículo é o mesmo PDF em português nas duas versões; em inglês, o botão se chama "CV (PT-BR)".
@@ -75,7 +75,7 @@ tests/
 O texto fica em Markdown, sem mexer em componente. Cada arquivo existe nas duas línguas, com o mesmo nome.
 
 - **Changelog:** `src/content/changelog/{pt-br,en}/v*.md`. O campo `order` define a posição (maior = mais recente), e `current: true` mostra o selo "Atual".
-- **Estudos de caso:** `src/content/cases/{pt-br,en}/<slug>.md`. O frontmatter traz título, status, contexto, stack, números (`stats`), vídeos (`media`), links, equipe e, opcionalmente, a árvore de módulos (`architecture`). O corpo é o texto da página. `kind: work` publica em `/trabalho/<slug>`, e `kind: android` em `/projetos/<slug>`.
+- **Estudos de caso:** `src/content/cases/{pt-br,en}/<slug>.md`. O frontmatter traz título, status (`production`, `delivered` ou `in-development`), contexto, stack, números (`stats`), vídeos (`media`), links, equipe e, opcionalmente, a árvore de módulos (`architecture`). O corpo é o texto da página. `kind: work` publica em `/trabalho/<slug>`, e `kind: android` em `/projetos/<slug>`.
 - **Textos curtos da interface:** `src/i18n/ui.ts`. Um teste confere se toda chave existe nos dois idiomas.
 - **Redes sociais:** `src/data/social.ts`. **Princípios do "Como eu trabalho":** `src/data/principles.ts`.
 
@@ -87,8 +87,8 @@ Coloque o MP4 em `public/media/<projeto>/` e gere o poster (o primeiro quadro, e
 
 ```yaml
 media:
-  - src: "/media/nori/chat-ia.mp4"
-    poster: "/media/nori/chat-ia.webp"
+  - src: "/media/<projeto>/<tela>.mp4"
+    poster: "/media/<projeto>/<tela>.webp"
     alt: "Descrição do que o vídeo mostra"
 ```
 
