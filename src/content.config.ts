@@ -27,7 +27,7 @@ const cases = defineCollection({
     context: z.string(),
     stack: z.array(z.string()),
     stats: z.array(z.object({ value: z.string(), label: z.string() })),
-    media: z.array(z.object({ src: z.string(), poster: z.string(), alt: z.string() })).optional(),
+    media: z.array(z.object({ src: z.string().optional(), poster: z.string(), alt: z.string() })).optional(),
     links: z.array(z.object({ label: z.string(), href: z.url() })).optional(),
     team: z.array(z.object({ name: z.string(), github: z.string() })).optional(),
     architecture: z.string().optional(),

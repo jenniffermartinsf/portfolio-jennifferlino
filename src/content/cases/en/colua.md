@@ -1,7 +1,7 @@
 ---
 title: "Colua"
 kind: android
-order: 3
+order: 5
 tagline: "A baby's routine shared by the whole care network, even offline."
 status: in-development
 context: "Solo project · Kotlin and Jetpack Compose · planned for Google Play"

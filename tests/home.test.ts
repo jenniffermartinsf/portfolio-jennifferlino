@@ -57,10 +57,11 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
     }
   });
 
-  test('links the three case studies', () => {
+  test('links every case study', () => {
     expect(html[locale]).toContain(`href="${casePath(locale, 'work', 'repertorio')}"`);
-    expect(html[locale]).toContain(`href="${casePath(locale, 'android', 'nori')}"`);
-    expect(html[locale]).toContain(`href="${casePath(locale, 'android', 'colua')}"`);
+    for (const slug of ['bryqo', 'parlee', 'nori', 'colua']) {
+      expect(html[locale]).toContain(`href="${casePath(locale, 'android', slug)}"`);
+    }
   });
 
   test('changelog runs from v4.0 down to v0.x', () => {
@@ -91,4 +92,14 @@ test('PhoneMedia never autoplays on its own', async () => {
   expect(out).toMatch(/<video[^>]*\splaysinline/);
   expect(out).not.toMatch(/\sautoplay[\s>=]/);
   expect(out).toMatch(/<video[^>]*\scontrols/);
+});
+
+test('PhoneMedia renders a still image when there is no clip', async () => {
+  const out = await container.renderToString(PhoneMedia, {
+    props: { poster: '/media/parlee/hoje.webp', alt: 'Hoje' },
+  });
+  expect(out).not.toContain('<video');
+  expect(out).toMatch(/<img[^>]*src="\/media\/parlee\/hoje\.webp"/);
+  expect(out).toMatch(/<img[^>]*alt="Hoje"/);
+  expect(out).toMatch(/<img[^>]*loading="lazy"/);
 });

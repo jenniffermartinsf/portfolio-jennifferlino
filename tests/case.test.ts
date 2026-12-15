@@ -8,9 +8,13 @@ test('every case study is built in both locales', () => {
     'trabalho/repertorio',
     'projetos/nori',
     'projetos/colua',
+    'projetos/bryqo',
+    'projetos/parlee',
     'en/work/repertorio',
     'en/projects/nori',
     'en/projects/colua',
+    'en/projects/bryqo',
+    'en/projects/parlee',
   ]) {
     expect(existsSync(join(DIST, route, 'index.html')), route).toBe(true);
   }
@@ -24,6 +28,17 @@ test('nori credits the team, links the repo and says it is in development', () =
   expect(html).toContain('https://github.com/Madu-SD-Oliveira/NoriWeatherApp');
   expect(html).toContain('Em desenvolvimento');
   expect(html.match(/<video/g)?.length).toBe(3);
+});
+
+test.each([
+  ['bryqo', 'https://github.com/jenniffermartinsf/bryqo-android-app'],
+  ['parlee', 'https://github.com/jenniffermartinsf/parlee-app'],
+])('%s links its repo and shows still screens with alt text', (slug, repo) => {
+  for (const html of [page(`projetos/${slug}`), page(`en/projects/${slug}`)]) {
+    expect(html).toContain(`href="${repo}"`);
+    expect(html).not.toContain('<video');
+    expect(html.match(new RegExp(`<img[^>]*src="/media/${slug}/[^>]*alt="[^"]+"`, 'g'))?.length).toBe(4);
+  }
 });
 
 test('language switch on a case page goes to the same case', () => {

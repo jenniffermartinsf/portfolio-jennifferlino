@@ -27,8 +27,8 @@ test('changelog has the six versions', () => {
   expect(ids('changelog', 'pt-br')).toEqual(['v0-9', 'v0-x', 'v1-0', 'v2-0', 'v3-0', 'v4-0']);
 });
 
-test('cases are repertorio, nori and colua', () => {
-  expect(ids('cases', 'pt-br')).toEqual(['colua', 'nori', 'repertorio']);
+test('cases are bryqo, colua, nori, parlee and repertorio', () => {
+  expect(ids('cases', 'pt-br')).toEqual(['bryqo', 'colua', 'nori', 'parlee', 'repertorio']);
 });
 
 describe.each(LOCALES)('cases (%s)', (locale) => {
@@ -40,7 +40,9 @@ describe.each(LOCALES)('cases (%s)', (locale) => {
   });
 
   test('status: apps in development, repertorio in production', () => {
-    expect(read('cases', locale, 'colua').data.status).toBe('in-development');
+    for (const id of ['bryqo', 'colua', 'parlee']) {
+      expect(read('cases', locale, id).data.status, id).toBe('in-development');
+    }
     expect(read('cases', locale, 'nori').data.status).toBe('in-development');
     expect(read('cases', locale, 'repertorio').data.status).toBe('production');
   });
@@ -53,8 +55,8 @@ describe.each(LOCALES)('cases (%s)', (locale) => {
 
   test('every media file exists in public/', () => {
     for (const id of ids('cases', locale)) {
-      for (const m of (read('cases', locale, id).data.media ?? []) as { src: string; poster: string }[]) {
-        expect(existsSync(join(ROOT, 'public', m.src)), m.src).toBe(true);
+      for (const m of (read('cases', locale, id).data.media ?? []) as { src?: string; poster: string }[]) {
+        if (m.src) expect(existsSync(join(ROOT, 'public', m.src)), m.src).toBe(true);
         expect(existsSync(join(ROOT, 'public', m.poster)), m.poster).toBe(true);
       }
     }
@@ -74,6 +76,24 @@ test('nori carries the numbers from master (10/12/2026)', () => {
   expect(pt).not.toContain('9 de 11');
   expect(read('cases', 'pt-br', 'nori').content).toContain('Gemini');
   expect(read('cases', 'en', 'nori').content).toContain('METAR');
+});
+
+describe.each(LOCALES)('solo android apps (%s)', (locale) => {
+  const values = (id: string) => (read('cases', locale, id).data.stats as { value: string }[]).map((s) => s.value);
+
+  test('bryqo carries the numbers from the repo (15/12/2026)', () => {
+    expect(values('bryqo')).toEqual(expect.arrayContaining(['15', '174', '41']));
+  });
+
+  test('parlee carries the numbers from the repo (15/12/2026)', () => {
+    expect(values('parlee')).toEqual(expect.arrayContaining(['103', '42', '0']));
+  });
+
+  test('android cases come as bryqo, parlee, nori, colua', () => {
+    const order = ['bryqo', 'parlee', 'nori', 'colua'].map((id) => read('cases', locale, id).data.order as number);
+    expect(new Set(order).size).toBe(4);
+    expect([...order].sort((a, b) => a - b)).toEqual(order);
+  });
 });
 
 test('no private links or contact data in content', () => {

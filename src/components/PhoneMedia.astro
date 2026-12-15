@@ -1,18 +1,27 @@
 ---
 interface Props {
-  src: string;
+  /** MP4 clip. Without it, the poster is shown as a still screen. */
+  src?: string;
   poster: string;
   alt: string;
 }
 const { src, poster, alt } = Astro.props;
 ---
 
-<figure class="phone">
-  <video muted loop playsinline controls preload="none" poster={poster} data-autoplay aria-label={alt} width="720" height="1600">
-    <source src={src} type="video/mp4" />
-  </video>
-  <figcaption class="visually-hidden">{alt}</figcaption>
-</figure>
+{
+  src ? (
+    <figure class="phone">
+      <video muted loop playsinline controls preload="none" poster={poster} data-autoplay aria-label={alt} width="720" height="1600">
+        <source src={src} type="video/mp4" />
+      </video>
+      <figcaption class="visually-hidden">{alt}</figcaption>
+    </figure>
+  ) : (
+    <figure class="phone still">
+      <img src={poster} alt={alt} loading="lazy" decoding="async" width="720" height="1600" />
+    </figure>
+  )
+}
 
 <script>
   // Plays a clip only while it is on screen, and never for visitors who asked for less motion.
@@ -43,6 +52,17 @@ const { src, poster, alt } = Astro.props;
     padding: 8px;
     background: #1d1b1a;
     box-shadow: 0 12px 32px -12px rgb(0 0 0 / 0.35);
+  }
+  /* Screens were captured with different heights: the frame follows the image instead of cropping it. */
+  .still {
+    aspect-ratio: auto;
+    block-size: fit-content;
+  }
+  .still img {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    border-radius: 24px;
   }
   video {
     inline-size: 100%;
