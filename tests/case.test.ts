@@ -29,7 +29,9 @@ test('nori credits the team, links the repo and the release, and says it was del
   expect(html).toContain('https://github.com/Madu-SD-Oliveira/NoriWeatherApp/releases/latest');
   expect(html).toContain('Entregue');
   expect(html).not.toContain('Em desenvolvimento');
-  expect(html.match(/<img[^>]*src="\/media\/nori\/[^>]*alt="[^"]+"/g)?.length).toBe(5);
+  expect(html.match(/<video/g)?.length).toBe(1);
+  expect(html).toContain('src="/media/nori/demo.mp4"');
+  expect(html.match(/<img[^>]*src="\/media\/nori\/[^>]*alt="[^"]+"/g)?.length).toBe(4);
 });
 
 test.each([

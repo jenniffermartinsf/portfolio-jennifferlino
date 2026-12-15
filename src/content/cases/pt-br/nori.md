@@ -16,8 +16,9 @@ stats:
   - value: "2,8 MB"
     label: "no APK publicado (v1.1.0)"
 media:
-  - poster: "/media/nori/clima.webp"
-    alt: "Tela Clima: 32 graus em São Paulo, dica de roupa e a Janela seca"
+  - src: "/media/nori/demo.mp4"
+    poster: "/media/nori/clima.webp"
+    alt: "Demonstração do Nori: períodos do dia, Detalhes, Busca, Favoritas, uma pergunta no chat e a troca para o tema escuro"
   - poster: "/media/nori/detalhes.webp"
     alt: "Tela Detalhes: umidade, vento, pressão, visibilidade e qualidade do ar"
   - poster: "/media/nori/busca.webp"

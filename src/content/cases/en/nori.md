@@ -16,8 +16,9 @@ stats:
   - value: "2.8 MB"
     label: "in the published APK (v1.1.0)"
 media:
-  - poster: "/media/nori/clima.webp"
-    alt: "Weather screen: 32 degrees in São Paulo, a clothing tip and the Dry window"
+  - src: "/media/nori/demo.mp4"
+    poster: "/media/nori/clima.webp"
+    alt: "Nori demo: times of day, Details, Search, Favorites, a question in the chat and the switch to the dark theme"
   - poster: "/media/nori/detalhes.webp"
     alt: "Details screen: humidity, wind, pressure, visibility and air quality"
   - poster: "/media/nori/busca.webp"
