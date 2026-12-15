@@ -3,31 +3,34 @@ title: "Nori Weather"
 kind: android
 order: 4
 tagline: "A weather forecast that turns into a decision: what to wear, whether to bring an umbrella, the best time to go out."
-status: in-development
+status: delivered
 context: "Escola Nova Era Tech Hackathon 2026 · team The Bug Busters · Kotlin and Jetpack Compose"
 stack: ["Kotlin", "Jetpack Compose", "MVVM + UiState", "Koin", "Room", "DataStore", "Retrofit", "OkHttp", "Coroutines", "Gemini API", "JUnit", "MockK", "MockWebServer"]
 stats:
-  - value: "15 of 19"
+  - value: "23 of 37"
     label: "merged PRs are mine"
-  - value: "~78%"
+  - value: "~58%"
     label: "of the Kotlin code"
-  - value: "18 of 22"
+  - value: "28 of 42"
     label: "test files are mine"
-  - value: "1"
-    label: "request for all favorites"
+  - value: "2.8 MB"
+    label: "in the published APK (v1.1.0)"
 media:
-  - src: "/media/nori/clima-periodos-e-tema.mp4"
-    poster: "/media/nori/clima-periodos-e-tema.webp"
-    alt: "Nori's Weather screen switching between morning, afternoon and night, and between light and dark themes"
-  - src: "/media/nori/busca-cidades.mp4"
-    poster: "/media/nori/busca-cidades.webp"
-    alt: "City search in Nori, showing results as the user types"
-  - src: "/media/nori/chat-ia.mp4"
-    poster: "/media/nori/chat-ia.webp"
-    alt: "Nori's AI chat answering a question about the weather"
+  - poster: "/media/nori/clima.webp"
+    alt: "Weather screen: 32 degrees in São Paulo, a clothing tip and the Dry window"
+  - poster: "/media/nori/detalhes.webp"
+    alt: "Details screen: humidity, wind, pressure, visibility and air quality"
+  - poster: "/media/nori/busca.webp"
+    alt: "City search, with weather filters and the temperature of each capital"
+  - poster: "/media/nori/favoritas.webp"
+    alt: "Favorite cities in the dark theme, with the low and high of each one"
+  - poster: "/media/nori/chat.webp"
+    alt: "AI chat answering whether it is a good day to do the laundry"
 links:
   - label: "GitHub repository"
     href: "https://github.com/Madu-SD-Oliveira/NoriWeatherApp"
+  - label: "Download the APK (GitHub)"
+    href: "https://github.com/Madu-SD-Oliveira/NoriWeatherApp/releases/latest"
 team:
   - name: "Maria Eduarda Oliveira"
     github: "Madu-SD-Oliveira"
@@ -49,16 +52,16 @@ Nori answers those questions from the real Open-Meteo forecast: daily tips (clot
 
 ## My role
 
-Nori is a team project, built by four people during the hackathon. I was the main contributor: author of 15 of the 19 merged PRs and about 78% of the Kotlin code, and I also reviewed the team's screen PRs.
+Nori is a team project, built by four people during the hackathon. I was the main contributor: author of 23 of the 37 merged PRs and about 58% of the Kotlin code. Together with me, the team built the Search and Details screens, the Settings in three languages, the chat history, the accessibility contrast and the UI tests.
 
-- **An architecture the team could build in parallel:** I set up MVVM with `UiState`, Koin, Room and DataStore. With fake repositories from day one, each person built a screen without waiting for the API.
-- **An AI chat that always answers:** I connected the chat to Gemini through its REST API, streaming the answer as it arrives, with no new SDK. Without a key, without internet or with the quota used up, rule-based answers take over. Gemini only receives the city, the time and the forecast numbers, never the coordinates, and the key goes in a header, never in the URL.
-- **Measured temperature, not estimated:** during a storm in São Paulo the model forecast said 22 °C while the airports measured 25 °C. I switched to METAR reports from the nearest station (within 25 km, at most 90 minutes old, at most 300 m of altitude difference) on the Weather, Search and Favorites screens.
-- **The right city on the Weather screen:** it used to always show São Paulo, hard-coded. Now it uses the chosen city, then the device location, then São Paulo. The choice is saved in DataStore, and "Current location" uses the system `LocationManager`, without Play Services.
-- **Favorites in one request:** the forecast for every favorite city comes from a single API call, with Retrofit and OkHttp (timeout and retry) and a Room cache that keeps data on screen offline.
-- **Taking code review seriously:** I reviewed the team's Search and Details screens and shipped the fixes with tests. After Search was merged, `master` didn't even compile: I fixed it, made the filters use each city's real condition and kept the filter in `SavedStateHandle`. I created 18 of the 22 test files (JUnit, MockK, MockWebServer); the project now has 135 tests.
-- **Accessibility and translation:** I moved the strings into `strings.xml`, added screen reader actions and respected the reduce-motion setting.
+- **An architecture the team could build in parallel:** I set up MVVM with `UiState`, Koin, Room and DataStore. With fake repositories from day one, each person built their screen without waiting for the API.
+- **An AI chat that always answers:** I connected the chat to Gemini through its REST API, streaming the answer as it arrives, with no new SDK. Without a key, without internet or with the quota used up, rule-based answers take over. Gemini never receives the coordinates, and the key goes in a header, never in the URL.
+- **Measured temperature, not estimated:** during a storm in São Paulo the model forecast said 22 °C while the airports measured 25 °C. I switched to METAR reports from the nearest station (within 25 km, at most 90 minutes old) on the Weather, Search and Favorites screens.
+- **The right city on the Weather screen:** it uses the chosen city, then the device location, then São Paulo. "Current location" uses the system `LocationManager`, without Play Services.
+- **Favorites in one request:** the forecast for every favorite city comes from a single API call, with a Room cache that keeps data on screen offline.
+- **Code review and tests:** I reviewed the team's Search and Details screens and shipped the fixes with tests. I created 28 of the 42 test files, including the network tests with MockWebServer (error 500, timeout and unexpected JSON). The project ended with 217 unit tests and 32 on a device.
+- **From the last phase to the release:** I built the splash screen and the privacy policy, validated the R8 APK (2.8 MB, against a 15 MB goal), set up signing and published versions 1.0.0 and 1.1.0.
 
 ## Status
 
-In development. The main screens (Weather, Details, Search, Favorites and AI Chat) already work with real data. The app is not on Google Play yet.
+Delivered. Every phase planned for the hackathon is done, and version 1.1.0 came out on December 15, 2026. The APK is on GitHub, for Android 8 or newer; the app is not on Google Play.
