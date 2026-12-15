@@ -17,6 +17,7 @@ stats:
     label: "no APK publicado (v1.1.0)"
 media:
   - src: "/media/nori/demo.mp4"
+    ratio: "540 / 1212"
     poster: "/media/nori/clima.webp"
     alt: "Demonstração do Nori: períodos do dia, Detalhes, Busca, Favoritas, uma pergunta no chat e a troca para o tema escuro"
   - poster: "/media/nori/detalhes.webp"

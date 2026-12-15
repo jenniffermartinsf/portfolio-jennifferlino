@@ -23,7 +23,7 @@ const cases = await getCases(locale, 'android');
           <article class="card app-card" data-reveal>
             <div class="visual">
               {media ? (
-                <PhoneMedia src={media.src} poster={media.poster} alt={media.alt} />
+                <PhoneMedia src={media.src} ratio={media.ratio} poster={media.poster} alt={media.alt} />
               ) : (
                 entry.data.architecture && (
                   <figure class="arch">

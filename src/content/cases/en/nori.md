@@ -17,6 +17,7 @@ stats:
     label: "in the published APK (v1.1.0)"
 media:
   - src: "/media/nori/demo.mp4"
+    ratio: "540 / 1212"
     poster: "/media/nori/clima.webp"
     alt: "Nori demo: times of day, Details, Search, Favorites, a question in the chat and the switch to the dark theme"
   - poster: "/media/nori/detalhes.webp"

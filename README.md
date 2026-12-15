@@ -88,9 +88,12 @@ Coloque o MP4 em `public/media/<projeto>/` e gere o poster (uma tela do app, em 
 ```yaml
 media:
   - src: "/media/<projeto>/<tela>.mp4"
+    ratio: "540 / 1200"
     poster: "/media/<projeto>/<tela>.webp"
     alt: "Descrição do que o vídeo mostra"
 ```
+
+O `ratio` é a largura e a altura do vídeo: a moldura já nasce do tamanho certo, antes de ele carregar. Use MP4 (H.264) com 540 px de largura, 30 fps e sem áudio.
 
 Se o app ainda não tiver vídeo, deixe o `src` de fora: o `poster` aparece como uma tela parada, inteira, sem corte. Use capturas com 720 px de largura e dados de teste.
 

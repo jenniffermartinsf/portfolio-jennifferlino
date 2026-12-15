@@ -2,16 +2,18 @@
 interface Props {
   /** MP4 clip. Without it, the poster is shown as a still screen. */
   src?: string;
+  /** Width / height of the clip, so the frame has its final size before the video loads. */
+  ratio?: string;
   poster: string;
   alt: string;
 }
-const { src, poster, alt } = Astro.props;
+const { src, ratio = '540 / 1200', poster, alt } = Astro.props;
 ---
 
 {
   src ? (
     <figure class="phone">
-      <video muted loop playsinline controls preload="none" poster={poster} data-autoplay aria-label={alt} width="540" height="1212">
+      <video muted loop playsinline controls preload="none" poster={poster} data-autoplay aria-label={alt} style={`aspect-ratio: ${ratio}`}>
         <source src={src} type="video/mp4" />
       </video>
       <figcaption class="visually-hidden">{alt}</figcaption>
@@ -64,7 +66,6 @@ const { src, poster, alt } = Astro.props;
     display: block;
     inline-size: 100%;
     block-size: auto;
-    aspect-ratio: 540 / 1212;
     object-fit: cover;
     border-radius: 24px;
     background: var(--md-sys-color-surface-container-high);

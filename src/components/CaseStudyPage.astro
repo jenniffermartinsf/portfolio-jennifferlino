@@ -47,7 +47,7 @@ const backHref = `${homePath(locale)}#${sectionId}`;
       data.media && data.media.length > 0 && (
         <section class="media" aria-label={t(locale, 'case.media')}>
           {data.media.map((m) => (
-            <PhoneMedia src={m.src} poster={m.poster} alt={m.alt} />
+            <PhoneMedia src={m.src} ratio={m.ratio} poster={m.poster} alt={m.alt} />
           ))}
         </section>
       )
