@@ -3,31 +3,36 @@ title: "Nori Weather"
 kind: android
 order: 4
 tagline: "Previsão do tempo que vira decisão: o que vestir, se leva guarda-chuva, a melhor hora para sair."
-status: in-development
+status: delivered
 context: "Hackathon 2026 da Escola Nova Era Tech · equipe The Bug Busters · Kotlin e Jetpack Compose"
 stack: ["Kotlin", "Jetpack Compose", "MVVM + UiState", "Koin", "Room", "DataStore", "Retrofit", "OkHttp", "Coroutines", "Gemini API", "JUnit", "MockK", "MockWebServer"]
 stats:
-  - value: "15 de 19"
+  - value: "23 de 37"
     label: "PRs mergeados são meus"
-  - value: "~78%"
+  - value: "~58%"
     label: "do código Kotlin"
-  - value: "18 de 22"
+  - value: "28 de 42"
     label: "arquivos de teste são meus"
-  - value: "1"
-    label: "requisição para todas as favoritas"
+  - value: "2,8 MB"
+    label: "no APK publicado (v1.1.0)"
 media:
-  - src: "/media/nori/clima-periodos-e-tema.mp4"
-    poster: "/media/nori/clima-periodos-e-tema.webp"
-    alt: "Tela Clima do Nori trocando entre manhã, tarde e noite e entre os temas claro e escuro"
-  - src: "/media/nori/busca-cidades.mp4"
-    poster: "/media/nori/busca-cidades.webp"
-    alt: "Busca de cidades no Nori, com resultados enquanto a pessoa digita"
-  - src: "/media/nori/chat-ia.mp4"
-    poster: "/media/nori/chat-ia.webp"
-    alt: "Chat com IA do Nori respondendo uma pergunta sobre o clima"
+  - src: "/media/nori/demo.mp4"
+    ratio: "540 / 1212"
+    poster: "/media/nori/clima.webp"
+    alt: "Demonstração do Nori: períodos do dia, Detalhes, Busca, Favoritas, uma pergunta no chat e a troca para o tema escuro"
+  - poster: "/media/nori/detalhes.webp"
+    alt: "Tela Detalhes: umidade, vento, pressão, visibilidade e qualidade do ar"
+  - poster: "/media/nori/busca.webp"
+    alt: "Busca de cidades, com filtros por clima e a temperatura de cada capital"
+  - poster: "/media/nori/favoritas.webp"
+    alt: "Cidades favoritas no tema escuro, com a mínima e a máxima de cada uma"
+  - poster: "/media/nori/chat.webp"
+    alt: "Chat com IA respondendo se é um bom dia para lavar e secar roupa"
 links:
   - label: "Repositório no GitHub"
     href: "https://github.com/Madu-SD-Oliveira/NoriWeatherApp"
+  - label: "Baixar o APK (GitHub)"
+    href: "https://github.com/Madu-SD-Oliveira/NoriWeatherApp/releases/latest"
 team:
   - name: "Maria Eduarda Oliveira"
     github: "Madu-SD-Oliveira"
@@ -49,16 +54,16 @@ O Nori responde a essas perguntas a partir da previsão real da Open-Meteo: dica
 
 ## O meu papel
 
-O Nori é um projeto de equipe, feito por quatro pessoas no hackathon. Fui a principal contribuidora: autora de 15 dos 19 PRs mergeados e de cerca de 78% do código Kotlin, além de revisar os PRs das telas do time.
+O Nori é um projeto de equipe, feito por quatro pessoas no hackathon. Fui a principal contribuidora: autora de 23 dos 37 PRs mergeados e de cerca de 58% do código Kotlin. O time fez comigo as telas de Busca e Detalhes, as Configurações em três idiomas, o histórico do chat, o contraste de acessibilidade e os testes de interface.
 
-- **Arquitetura para o time trabalhar em paralelo:** defini MVVM com `UiState`, Koin, Room e DataStore. Com repositórios fake desde o primeiro dia, cada pessoa construiu uma das telas sem esperar a API.
-- **Chat com IA que não deixa a pessoa sem resposta:** liguei o chat ao Gemini pela API REST, com a resposta chegando aos poucos (streaming), sem SDK novo. Sem chave, sem internet ou com a cota esgotada, as respostas por regras assumem. O Gemini recebe só a cidade, a hora e os números da previsão, nunca as coordenadas, e a chave vai no header, nunca na URL.
-- **Temperatura medida, e não estimada:** a previsão de modelo marcava 22 °C em São Paulo durante uma tempestade, enquanto os aeroportos mediam 25 °C. Passei a usar os boletins METAR da estação mais próxima (até 25 km, até 90 minutos, até 300 m de diferença de altitude) na tela Clima, na Busca e nas Favoritas.
-- **A cidade certa na tela Clima:** antes ela mostrava sempre São Paulo, fixo no código. Agora vale a cidade escolhida, depois a localização do aparelho e, por último, São Paulo. A escolha fica salva no DataStore, e o "Local atual" usa o `LocationManager` do sistema, sem Play Services.
-- **Favoritas em uma requisição:** a previsão de todas as cidades favoritas vem numa única chamada à API, com Retrofit e OkHttp (timeout e nova tentativa) e cache em Room que mantém os dados na tela sem rede.
-- **Code review levado a sério:** revisei as telas de Busca e de Detalhes do time e entreguei as correções com testes. Depois do merge da Busca, o `master` nem compilava: corrigi, fiz os filtros usarem a condição real de cada cidade e guardei o filtro no `SavedStateHandle`. Criei 18 dos 22 arquivos de teste (JUnit, MockK, MockWebServer); hoje o projeto tem 135 testes.
-- **Acessibilidade e tradução:** movi os textos para o `strings.xml`, criei ações para leitor de tela e respeitei a opção de reduzir animações.
+- **Arquitetura para o time trabalhar em paralelo:** defini MVVM com `UiState`, Koin, Room e DataStore. Com repositórios fake desde o primeiro dia, cada pessoa construiu a sua tela sem esperar a API.
+- **Chat com IA que não deixa a pessoa sem resposta:** liguei o chat ao Gemini pela API REST, com a resposta chegando aos poucos (streaming), sem SDK novo. Sem chave, sem internet ou com a cota esgotada, as respostas por regras assumem. O Gemini nunca recebe as coordenadas, e a chave vai no header, nunca na URL.
+- **Temperatura medida, e não estimada:** a previsão de modelo marcava 22 °C em São Paulo durante uma tempestade, enquanto os aeroportos mediam 25 °C. Passei a usar os boletins METAR da estação mais próxima (até 25 km e até 90 minutos) na tela Clima, na Busca e nas Favoritas.
+- **A cidade certa na tela Clima:** vale a cidade escolhida, depois a localização do aparelho e, por último, São Paulo. O "Local atual" usa o `LocationManager` do sistema, sem Play Services.
+- **Favoritas em uma requisição:** a previsão de todas as cidades favoritas vem numa única chamada à API, com cache em Room que mantém os dados na tela sem rede.
+- **Code review e testes:** revisei as telas de Busca e de Detalhes do time e entreguei as correções com testes. Criei 28 dos 42 arquivos de teste, incluindo os de rede com MockWebServer (erro 500, timeout e JSON inesperado). O projeto terminou com 217 testes unitários e 32 no aparelho.
+- **Da última fase à release:** fiz a splash e a política de privacidade, validei o APK com R8 (2,8 MB, para uma meta de 15 MB), configurei a assinatura e publiquei as versões 1.0.0 e 1.1.0.
 
 ## Status
 
-Em desenvolvimento. As telas principais (Clima, Detalhes, Busca, Favoritas e Chat IA) já funcionam com dados reais. O app ainda não foi publicado na Google Play.
+Entregue. Todas as fases planejadas para o hackathon foram concluídas, e a versão 1.1.0 saiu em 15/12/2026. O APK está no GitHub, para Android 8 ou mais novo; o app não está na Google Play.

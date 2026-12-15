@@ -16,8 +16,10 @@ stats:
   - value: "Offline"
     label: "conclui tarefas e sincroniza depois"
 media:
-  - poster: "/media/parlee/hoje.webp"
-    alt: "Tela Hoje: equilíbrio de pontos da semana, clima e tarefas combinadas"
+  - src: "/media/parlee/demo.mp4"
+    ratio: "540 / 1200"
+    poster: "/media/parlee/hoje.webp"
+    alt: "Demonstração do Parlee: chance de chuva por hora e a sugestão do Gemini, que reduz a diferença de 40 para 10 pontos. A espera pela resposta foi encurtada"
   - poster: "/media/parlee/acordo.webp"
     alt: "Tela Acordo: a sugestão do Gemini reduz a diferença de 40 para 10 pontos"
   - poster: "/media/parlee/clima.webp"

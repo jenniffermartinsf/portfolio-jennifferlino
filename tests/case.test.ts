@@ -20,24 +20,29 @@ test('every case study is built in both locales', () => {
   }
 });
 
-test('nori credits the team, links the repo and says it is in development', () => {
+test('nori credits the team, links the repo and the release, and says it was delivered', () => {
   const html = page('projetos/nori');
   for (const handle of ['Madu-SD-Oliveira', 'jilvanx', 'borgesrenan', 'jenniffermartinsf']) {
     expect(html).toContain(`https://github.com/${handle}`);
   }
   expect(html).toContain('https://github.com/Madu-SD-Oliveira/NoriWeatherApp');
-  expect(html).toContain('Em desenvolvimento');
-  expect(html.match(/<video/g)?.length).toBe(3);
+  expect(html).toContain('https://github.com/Madu-SD-Oliveira/NoriWeatherApp/releases/latest');
+  expect(html).toContain('Entregue');
+  expect(html).not.toContain('Em desenvolvimento');
+  expect(html.match(/<video/g)?.length).toBe(1);
+  expect(html).toContain('src="/media/nori/demo.mp4"');
+  expect(html.match(/<img[^>]*src="\/media\/nori\/[^>]*alt="[^"]+"/g)?.length).toBe(4);
 });
 
 test.each([
   ['bryqo', 'https://github.com/jenniffermartinsf/bryqo-android-app'],
   ['parlee', 'https://github.com/jenniffermartinsf/parlee-app'],
-])('%s links its repo and shows still screens with alt text', (slug, repo) => {
+])('%s links its repo and shows a video first, then still screens with alt text', (slug, repo) => {
   for (const html of [page(`projetos/${slug}`), page(`en/projects/${slug}`)]) {
     expect(html).toContain(`href="${repo}"`);
-    expect(html).not.toContain('<video');
-    expect(html.match(new RegExp(`<img[^>]*src="/media/${slug}/[^>]*alt="[^"]+"`, 'g'))?.length).toBe(4);
+    expect(html.match(/<video[^>]*style="aspect-ratio: 540 \/ \d+"/g)?.length).toBe(1);
+    expect(html).toContain(`src="/media/${slug}/demo.mp4"`);
+    expect(html.match(new RegExp(`<img[^>]*src="/media/${slug}/[^>]*alt="[^"]+"`, 'g'))?.length).toBe(3);
   }
 });
 
