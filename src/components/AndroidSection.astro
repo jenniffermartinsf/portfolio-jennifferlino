@@ -1,5 +1,6 @@
 ---
 import { getCases, slugOf } from '../content/queries';
+import { STATUS_KEY } from '../content/status';
 import { casePath } from '../i18n/routes';
 import { t, type Locale } from '../i18n/ui';
 import PhoneMedia from './PhoneMedia.astro';
@@ -33,7 +34,9 @@ const cases = await getCases(locale, 'android');
               )}
             </div>
             <div class="body">
-              <span class="chip chip-accent">{t(locale, 'case.status.inProgress')}</span>
+              <span class:list={['chip', entry.data.status === 'in-development' && 'chip-accent']}>
+                {t(locale, STATUS_KEY[entry.data.status])}
+              </span>
               <h3>{entry.data.title}</h3>
               <p class="tagline">{entry.data.tagline}</p>
               <p class="context">{entry.data.context}</p>

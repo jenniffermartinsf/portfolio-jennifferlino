@@ -23,7 +23,7 @@ const cases = defineCollection({
     kind: z.enum(['work', 'android']),
     order: z.number(),
     tagline: z.string(),
-    status: z.enum(['production', 'in-development']),
+    status: z.enum(['production', 'delivered', 'in-development']),
     context: z.string(),
     stack: z.array(z.string()),
     stats: z.array(z.object({ value: z.string(), label: z.string() })),

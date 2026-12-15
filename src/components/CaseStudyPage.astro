@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { slugOf, type CaseEntry } from '../content/queries';
+import { STATUS_KEY } from '../content/status';
 import { casePath, homePath } from '../i18n/routes';
 import { t, type Locale } from '../i18n/ui';
 import TopBar from './TopBar.astro';
@@ -18,7 +19,6 @@ const { Content } = await render(entry);
 const pathname = casePath(locale, data.kind, slugOf(entry));
 const sectionId = data.kind === 'android' ? 'android' : locale === 'en' ? 'work' : 'trabalho';
 const backHref = `${homePath(locale)}#${sectionId}`;
-const statusKey = data.status === 'production' ? 'case.status.production' : 'case.status.inProgress';
 ---
 
 <Base locale={locale} title={`${data.title} · Jenniffer Martins`} description={data.tagline} pathname={pathname}>
@@ -27,7 +27,7 @@ const statusKey = data.status === 'production' ? 'case.status.production' : 'cas
     <a class="back" href={backHref}>← {t(locale, 'case.back')}</a>
 
     <header class="case-header" data-enter>
-      <span class:list={['chip', data.status === 'production' ? '' : 'chip-accent']}>{t(locale, statusKey)}</span>
+      <span class:list={['chip', data.status === 'in-development' && 'chip-accent']}>{t(locale, STATUS_KEY[data.status])}</span>
       <h1>{data.title}</h1>
       <p class="tagline">{data.tagline}</p>
       <p class="context">{data.context}</p>
