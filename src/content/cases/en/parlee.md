@@ -16,8 +16,10 @@ stats:
   - value: "Offline"
     label: "completes chores and syncs later"
 media:
-  - poster: "/media/parlee/hoje.webp"
-    alt: "Today screen: the week's point balance, the weather and the agreed chores"
+  - src: "/media/parlee/demo.mp4"
+    ratio: "540 / 1200"
+    poster: "/media/parlee/hoje.webp"
+    alt: "Parlee demo: hourly chance of rain and Gemini's suggestion, which cuts the gap from 40 to 10 points. The wait for the answer was shortened"
   - poster: "/media/parlee/acordo.webp"
     alt: "Agreement screen: Gemini's suggestion cuts the gap from 40 to 10 points"
   - poster: "/media/parlee/clima.webp"

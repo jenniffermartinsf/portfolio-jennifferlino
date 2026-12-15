@@ -16,8 +16,10 @@ stats:
   - value: "SM-2"
     label: "revisão espaçada de cada lição"
 media:
-  - poster: "/media/bryqo/vale.webp"
-    alt: "Tela Vale: o castor Brix constrói um moinho d'água, com a próxima lição e a meta do dia"
+  - src: "/media/bryqo/demo.mp4"
+    ratio: "540 / 1100"
+    poster: "/media/bryqo/vale.webp"
+    alt: "Demonstração do Bryqo: a trilha de algoritmos, uma lição de busca binária resolvida em três passos, as revisões, as conquistas e o Vale"
   - poster: "/media/bryqo/aprender.webp"
     alt: "Tela Aprender: trilha de lições da unidade de recursão"
   - poster: "/media/bryqo/licao.webp"

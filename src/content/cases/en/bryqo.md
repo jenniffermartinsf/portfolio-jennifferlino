@@ -16,8 +16,10 @@ stats:
   - value: "SM-2"
     label: "spaced repetition for every lesson"
 media:
-  - poster: "/media/bryqo/vale.webp"
-    alt: "Valley screen: Brix the beaver builds a water mill, with the next lesson and the daily goal"
+  - src: "/media/bryqo/demo.mp4"
+    ratio: "540 / 1100"
+    poster: "/media/bryqo/vale.webp"
+    alt: "Bryqo demo: the algorithms path, a binary search lesson solved in three steps, the reviews, the achievements and the Valley"
   - poster: "/media/bryqo/aprender.webp"
     alt: "Learn screen: the lesson path of the recursion unit"
   - poster: "/media/bryqo/licao.webp"
