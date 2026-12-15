@@ -1,7 +1,7 @@
 ---
 title: "Nori Weather"
 kind: android
-order: 2
+order: 4
 tagline: "A weather forecast that turns into a decision: what to wear, whether to bring an umbrella, the best time to go out."
 status: in-development
 context: "Escola Nova Era Tech Hackathon 2026 · team The Bug Busters · Kotlin and Jetpack Compose"
