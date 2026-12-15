@@ -71,8 +71,11 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
     expect(v4).toBeLessThan(v0);
   });
 
-  test('marks the Android apps as in development', () => {
-    expect(html[locale]).toContain(t(locale, 'case.status.inProgress'));
+  test('marks each Android app with its own status', () => {
+    const android = html[locale].slice(html[locale].indexOf('id="android"'), html[locale].indexOf('id="changelog"'));
+    const count = (text: string) => android.split(text).length - 1;
+    expect(count(t(locale, 'case.status.inProgress'))).toBe(3);
+    expect(count(t(locale, 'case.status.delivered'))).toBe(1);
   });
 
   test('language switch points to the other home', () => {

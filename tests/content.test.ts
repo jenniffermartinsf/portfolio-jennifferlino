@@ -39,11 +39,11 @@ describe.each(LOCALES)('cases (%s)', (locale) => {
     );
   });
 
-  test('status: apps in development, repertorio in production', () => {
+  test('status: solo apps in development, nori delivered, repertorio in production', () => {
     for (const id of ['bryqo', 'colua', 'parlee']) {
       expect(read('cases', locale, id).data.status, id).toBe('in-development');
     }
-    expect(read('cases', locale, 'nori').data.status).toBe('in-development');
+    expect(read('cases', locale, 'nori').data.status).toBe('delivered');
     expect(read('cases', locale, 'repertorio').data.status).toBe('production');
   });
 
@@ -68,12 +68,11 @@ test('repertorio (pt-br) carries the CV numbers', () => {
   for (const v of ['1,8 → 4,7', '2.500+ → 180', '0% → 100%', '25 mil+']) expect(values).toContain(v);
 });
 
-test('nori carries the numbers from master (10/12/2026)', () => {
+test('nori carries the numbers of the delivered app (v1.1.0, 15/12/2026)', () => {
   const pt = (read('cases', 'pt-br', 'nori').data.stats as { value: string }[]).map((s) => s.value);
   const en = (read('cases', 'en', 'nori').data.stats as { value: string }[]).map((s) => s.value);
-  for (const v of ['15 de 19', '~78%', '18 de 22']) expect(pt).toContain(v);
-  for (const v of ['15 of 19', '~78%', '18 of 22']) expect(en).toContain(v);
-  expect(pt).not.toContain('9 de 11');
+  for (const v of ['23 de 37', '~58%', '28 de 42']) expect(pt).toContain(v);
+  for (const v of ['23 of 37', '~58%', '28 of 42']) expect(en).toContain(v);
   expect(read('cases', 'pt-br', 'nori').content).toContain('Gemini');
   expect(read('cases', 'en', 'nori').content).toContain('METAR');
 });
