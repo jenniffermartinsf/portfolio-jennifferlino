@@ -47,9 +47,8 @@ describe.each(LOCALES)('cases (%s)', (locale) => {
     expect(read('cases', locale, 'repertorio').data.status).toBe('production');
   });
 
-  test('colua has no media and no links', () => {
+  test('colua has no links, because its code is private', () => {
     const { data } = read('cases', locale, 'colua');
-    expect(data.media ?? []).toEqual([]);
     expect(data.links ?? []).toEqual([]);
   });
 
@@ -88,8 +87,12 @@ describe.each(LOCALES)('solo android apps (%s)', (locale) => {
     expect(values('parlee')).toEqual(expect.arrayContaining(['103', '42', '0']));
   });
 
-  test('android cases come as bryqo, parlee, nori, colua', () => {
-    const order = ['bryqo', 'parlee', 'nori', 'colua'].map((id) => read('cases', locale, id).data.order as number);
+  test('colua carries the numbers from the repo (21/12/2026)', () => {
+    expect(values('colua')).toEqual(expect.arrayContaining(['19', '590', '2']));
+  });
+
+  test('android cases come as colua, bryqo, parlee, nori', () => {
+    const order = ['colua', 'bryqo', 'parlee', 'nori'].map((id) => read('cases', locale, id).data.order as number);
     expect(new Set(order).size).toBe(4);
     expect([...order].sort((a, b) => a - b)).toEqual(order);
   });

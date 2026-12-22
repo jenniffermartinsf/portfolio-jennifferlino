@@ -1,7 +1,7 @@
 ---
 title: "Bryqo"
 kind: android
-order: 2
+order: 3
 tagline: "Aprenda a pensar como programador, um conceito por vez."
 status: in-development
 context: "Projeto solo · Kotlin e Jetpack Compose · código público"

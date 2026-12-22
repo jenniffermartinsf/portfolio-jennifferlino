@@ -1,7 +1,7 @@
 ---
 title: "Parlee"
 kind: android
-order: 3
+order: 4
 tagline: "Menos briga pela louça, mais acordo na casa."
 status: in-development
 context: "Projeto solo · Kotlin e Jetpack Compose · código público"

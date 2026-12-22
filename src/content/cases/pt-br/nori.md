@@ -1,7 +1,7 @@
 ---
 title: "Nori Weather"
 kind: android
-order: 4
+order: 5
 tagline: "Previsão do tempo que vira decisão: o que vestir, se leva guarda-chuva, a melhor hora para sair."
 status: delivered
 context: "Hackathon 2026 da Escola Nova Era Tech · equipe The Bug Busters · Kotlin e Jetpack Compose"
