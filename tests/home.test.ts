@@ -59,9 +59,11 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
 
   test('links every case study', () => {
     expect(html[locale]).toContain(`href="${casePath(locale, 'work', 'repertorio')}"`);
-    for (const slug of ['bryqo', 'parlee', 'nori', 'colua']) {
-      expect(html[locale]).toContain(`href="${casePath(locale, 'android', slug)}"`);
-    }
+    const at = ['colua', 'bryqo', 'parlee', 'nori'].map((slug) =>
+      html[locale].indexOf(`href="${casePath(locale, 'android', slug)}"`),
+    );
+    expect(at).not.toContain(-1);
+    expect([...at].sort((a, b) => a - b)).toEqual(at);
   });
 
   test('changelog runs from v4.0 down to v0.x', () => {

@@ -51,11 +51,14 @@ test('language switch on a case page goes to the same case', () => {
   expect(page('en/projects/nori')).toMatch(/<a class="lang[^"]*"[^>]*href="\/projetos\/nori"/);
 });
 
-test('colua shows no video and no code link', () => {
-  const html = page('projetos/colua');
-  expect(html).not.toContain('<video');
-  expect(html).not.toContain('github.com/jenniffermartinsf/colua');
-  expect(html).toContain(':core:designsystem');
+test('colua shows a video first, then still screens, and no code link', () => {
+  for (const html of [page('projetos/colua'), page('en/projects/colua')]) {
+    expect(html.match(/<video[^>]*style="aspect-ratio: 540 \/ \d+"/g)?.length).toBe(1);
+    expect(html).toContain('src="/media/colua/demo.mp4"');
+    expect(html.match(/<img[^>]*src="\/media\/colua\/[^>]*alt="[^"]+"/g)?.length).toBe(4);
+    expect(html).not.toContain('github.com/jenniffermartinsf/colua');
+    expect(html).toContain(':shared (KMP)');
+  }
 });
 
 test('english case pages are marked as english', () => {
