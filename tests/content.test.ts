@@ -80,8 +80,8 @@ test('nori carries the numbers of the delivered app (v1.1.0, 15/12/2026)', () =>
 describe.each(LOCALES)('solo android apps (%s)', (locale) => {
   const values = (id: string) => (read('cases', locale, id).data.stats as { value: string }[]).map((s) => s.value);
 
-  test('bryqo carries the numbers from the repo (15/12/2026)', () => {
-    expect(values('bryqo')).toEqual(expect.arrayContaining(['15', '174', '41']));
+  test('bryqo carries the numbers from the repo (23/12/2026)', () => {
+    expect(values('bryqo')).toEqual(expect.arrayContaining(['17', '324', '85', '40']));
   });
 
   test('parlee carries the numbers from the repo (23/12/2026)', () => {
