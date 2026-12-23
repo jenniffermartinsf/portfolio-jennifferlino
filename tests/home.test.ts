@@ -20,6 +20,7 @@ test('SOCIAL keeps the order and URLs from the spec', () => {
   expect(SOCIAL.map((s) => s.href)).toEqual([
     'https://www.linkedin.com/in/jennifferlinof/',
     'https://github.com/jenniffermartinsf',
+    'https://x.com/jennimartinsf',
     'https://www.youtube.com/@jenniffermartinsf',
     'https://www.instagram.com/jennimartinsf/',
     'https://www.tiktok.com/@jennimartinsf',

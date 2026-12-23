@@ -4,7 +4,7 @@ export const PRINCIPLES: Record<Locale, { title: string; text: string }[]> = {
   'pt-br': [
     {
       title: 'Aprendo em público',
-      text: 'Compartilho no LinkedIn o que estou construindo e o que deu errado no caminho. Explicar me obriga a entender de verdade.',
+      text: 'Compartilho no LinkedIn e no X o que estou construindo e o que deu errado no caminho. Explicar me obriga a entender de verdade.',
     },
     {
       title: 'Penso primeiro em quem usa',
@@ -18,7 +18,7 @@ export const PRINCIPLES: Record<Locale, { title: string; text: string }[]> = {
   en: [
     {
       title: 'I learn in public',
-      text: "I share on LinkedIn what I'm building and what went wrong along the way. Explaining forces me to really understand.",
+      text: "I share on LinkedIn and X what I'm building and what went wrong along the way. Explaining forces me to really understand.",
     },
     {
       title: 'Users come first',
