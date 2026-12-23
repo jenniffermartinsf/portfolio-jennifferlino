@@ -39,10 +39,11 @@ describe.each(LOCALES)('cases (%s)', (locale) => {
     );
   });
 
-  test('status: solo apps in development, nori delivered, repertorio in production', () => {
-    for (const id of ['bryqo', 'colua', 'parlee']) {
+  test('status: bryqo and colua in development, parlee completed, nori delivered, repertorio in production', () => {
+    for (const id of ['bryqo', 'colua']) {
       expect(read('cases', locale, id).data.status, id).toBe('in-development');
     }
+    expect(read('cases', locale, 'parlee').data.status).toBe('completed');
     expect(read('cases', locale, 'nori').data.status).toBe('delivered');
     expect(read('cases', locale, 'repertorio').data.status).toBe('production');
   });
@@ -83,8 +84,8 @@ describe.each(LOCALES)('solo android apps (%s)', (locale) => {
     expect(values('bryqo')).toEqual(expect.arrayContaining(['15', '174', '41']));
   });
 
-  test('parlee carries the numbers from the repo (15/12/2026)', () => {
-    expect(values('parlee')).toEqual(expect.arrayContaining(['103', '42', '0']));
+  test('parlee carries the numbers from the repo (23/12/2026)', () => {
+    expect(values('parlee')).toEqual(expect.arrayContaining(['150', '44', '0']));
   });
 
   test('colua carries the numbers from the repo (21/12/2026)', () => {
