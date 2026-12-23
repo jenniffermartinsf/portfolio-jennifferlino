@@ -35,14 +35,14 @@ test('nori credits the team, links the repo and the release, and says it was del
 });
 
 test.each([
-  ['bryqo', 'https://github.com/jenniffermartinsf/bryqo-android-app'],
-  ['parlee', 'https://github.com/jenniffermartinsf/parlee-app'],
-])('%s links its repo and shows a video first, then still screens with alt text', (slug, repo) => {
+  ['bryqo', 'https://github.com/jenniffermartinsf/bryqo-android-app', 3],
+  ['parlee', 'https://github.com/jenniffermartinsf/parlee-app', 5],
+])('%s links its repo and shows a video first, then still screens with alt text', (slug, repo, stills) => {
   for (const html of [page(`projetos/${slug}`), page(`en/projects/${slug}`)]) {
     expect(html).toContain(`href="${repo}"`);
     expect(html.match(/<video[^>]*style="aspect-ratio: 540 \/ \d+"/g)?.length).toBe(1);
     expect(html).toContain(`src="/media/${slug}/demo.mp4"`);
-    expect(html.match(new RegExp(`<img[^>]*src="/media/${slug}/[^>]*alt="[^"]+"`, 'g'))?.length).toBe(3);
+    expect(html.match(new RegExp(`<img[^>]*src="/media/${slug}/[^>]*alt="[^"]+"`, 'g'))?.length).toBe(stills);
   }
 });
 

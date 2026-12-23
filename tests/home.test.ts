@@ -76,7 +76,8 @@ describe.each(LOCALES)('HomePage (%s)', (locale) => {
   test('marks each Android app with its own status', () => {
     const android = html[locale].slice(html[locale].indexOf('id="android"'), html[locale].indexOf('id="changelog"'));
     const count = (text: string) => android.split(text).length - 1;
-    expect(count(t(locale, 'case.status.inProgress'))).toBe(3);
+    expect(count(t(locale, 'case.status.inProgress'))).toBe(2);
+    expect(count(t(locale, 'case.status.completed'))).toBe(1);
     expect(count(t(locale, 'case.status.delivered'))).toBe(1);
   });
 

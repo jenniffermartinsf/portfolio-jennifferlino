@@ -75,7 +75,7 @@ tests/
 O texto fica em Markdown, sem mexer em componente. Cada arquivo existe nas duas línguas, com o mesmo nome.
 
 - **Changelog:** `src/content/changelog/{pt-br,en}/v*.md`. O campo `order` define a posição (maior = mais recente), e `current: true` mostra o selo "Atual".
-- **Estudos de caso:** `src/content/cases/{pt-br,en}/<slug>.md`. O frontmatter traz título, status (`production`, `delivered` ou `in-development`), contexto, stack, números (`stats`), vídeos (`media`), links, equipe e, opcionalmente, a árvore de módulos (`architecture`). O corpo é o texto da página. `kind: work` publica em `/trabalho/<slug>`, e `kind: android` em `/projetos/<slug>`.
+- **Estudos de caso:** `src/content/cases/{pt-br,en}/<slug>.md`. O frontmatter traz título, status (`production`, `delivered`, `completed` ou `in-development`), contexto, stack, números (`stats`), vídeos (`media`), links, equipe e, opcionalmente, a árvore de módulos (`architecture`). O corpo é o texto da página. `kind: work` publica em `/trabalho/<slug>`, e `kind: android` em `/projetos/<slug>`.
 - **Textos curtos da interface:** `src/i18n/ui.ts`. Um teste confere se toda chave existe nos dois idiomas.
 - **Redes sociais:** `src/data/social.ts`. **Princípios do "Como eu trabalho":** `src/data/principles.ts`.
 
